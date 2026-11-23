@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANIMUS DATABASE // 동방의 그림자: 천부(天符)의 연대기 VER 11.0</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR, JetBrains Mono, Share Tech Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            animus: {
+              bg: '#070b12',
+              panel: '#0d1421',
+              card: '#111a2b',
+              border: '#1c2c47',
+              cyan: '#00e5ff',
+              gold: '#d4af37',
+              crimson: '#ff3b5c',
+              muted: '#8ca0bd'
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', '"Share Tech Mono"', 'monospace'],
+            tech: ['"Share Tech Mono"', '"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 기본 스크롤바 및 애니머스 사이버-아카이브 배경 */
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #070b12;
+      color: #e2ecf8;
+      font-family: 'Noto Sans KR', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 미세한 그리드 & 스캔라인 배경 */
+    .animus-grid-bg {
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .scanlines::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.14) 0px,
+        rgba(0, 0, 0, 0.14) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity: 0.35;
+    }
+
+    /* 기하학적 애니머스 모서리 컷(clip-path) */
+    .clip-corner {
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+    .clip-corner-sm {
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    }
+
+    /* 위키 인터랙티브 링크 */
+    .wiki-link {
+      color: #00e5ff;
+      border-bottom: 1px dashed rgba(0, 229, 255, 0.55);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-weight: 500;
+      padding: 0 1px;
+    }
+    .wiki-link:hover {
+      background-color: rgba(0, 229, 255, 0.14);
+      border-bottom-style: solid;
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+    }
+
+    /* 골드 유물 링크 */
+    .wiki-link-gold {
+      color: #d4af37;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.6);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-weight: 600;
+    }
+    .wiki-link-gold:hover {
+      background-color: rgba(212, 175, 55, 0.15);
+      border-bottom-style: solid;
+      text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+    }
+
+    /* 오디오 파형 애니메이션 */
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.25); opacity: 0.5; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .wave-bar {
+      width: 3px;
+      height: 18px;
+      background-color: #00e5ff;
+      border-radius: 2px;
+      transform-origin: center;
+      transition: opacity 0.2s ease;
+    }
+    .wave-playing .wave-bar {
+      animation: wavePulse 0.9s infinite ease-in-out;
+    }
+    .wave-playing .wave-bar:nth-child(2) { animation-delay: 0.12s; }
+    .wave-playing .wave-bar:nth-child(3) { animation-delay: 0.24s; }
+    .wave-playing .wave-bar:nth-child(4) { animation-delay: 0.36s; }
+    .wave-playing .wave-bar:nth-child(5) { animation-delay: 0.18s; }
+    .wave-playing .wave-bar:nth-child(6) { animation-delay: 0.42s; }
+    .wave-playing .wave-bar:nth-child(7) { animation-delay: 0.28s; }
+    .wave-playing .wave-bar:nth-child(8) { animation-delay: 0.08s; }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1c2c47;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+
+    /* 문서 전환 페이드인 */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .doc-enter {
+      animation: fadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="animus-grid-bg scanlines min-h-screen flex flex-col selection:bg-animus-cyan/30 selection:text-white">
+
+  <!-- 상단 애니머스 헤더 -->
+  <header class="sticky top-0 z-30 bg-animus-bg/92 backdrop-blur-md border-b border-animus-border shadow-lg shadow-black/40">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- 좌측: 모바일 메뉴 토글 + 로고 -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" aria-label="사이드바 열기"
+          class="lg:hidden p-2.5 rounded-lg border border-animus-border bg-animus-panel text-animus-cyan hover:bg-animus-cyan/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <div class="flex items-center gap-2.5 cursor-pointer group" onclick="navigateTo('overview')">
+          <!-- 어쌔신/애니머스 기하학 심볼 SVG -->
+          <div class="w-9 h-9 rounded-lg bg-animus-panel border border-animus-cyan/50 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(0,229,255,0.2)] group-hover:border-animus-cyan transition">
+            <svg class="w-5 h-5 text-animus-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2L4 20h4l4-9 4 9h4L12 2z"/>
+              <path d="M9 15h6" stroke="#d4af37" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-tech text-sm sm:text-base tracking-wider text-white font-bold truncate">
+                ANIMUS DATABASE <span class="text-animus-cyan hidden sm:inline">// EAST ASIAN ARCHIVE</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-mono text-animus-muted">
+              <span class="px-1.5 py-0.5 rounded bg-animus-cyan/10 border border-animus-cyan/30 text-animus-cyan font-semibold">VER 11.0 // ENTRIES 1–30</span>
+              <span class="hidden md:inline-flex items-center gap-1.5 text-emerald-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                SYNC: 100%
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측: 통합 검색바 -->
+      <div class="relative w-44 sm:w-72 md:w-96 shrink-0">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-animus-cyan/70 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+          </svg>
+          <input id="globalSearchInput" type="text" autocomplete="off"
+            placeholder="문서 · 인물 · 설정번호(#01~#30) 검색..."
+            class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-lg bg-animus-panel border border-animus-border text-white placeholder-animus-muted focus:outline-none focus:border-animus-cyan focus:ring-1 focus:ring-animus-cyan/40 transition" />
+          <button id="clearSearchBtn" class="hidden absolute right-2.5 text-animus-muted hover:text-white text-xs p-1">✕</button>
+        </div>
+        <!-- 실시간 검색 결과 드롭다운 -->
+        <div id="searchResultsBox"
+          class="hidden absolute right-0 left-0 mt-2 max-h-96 overflow-y-auto rounded-xl bg-animus-panel border border-animus-cyan/40 shadow-2xl shadow-black/80 z-50 divide-y divide-animus-border/60">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 (사이드바 + 뷰어) -->
+  <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+
+    <!-- 모바일 사이드바 백드롭 -->
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs z-30 lg:hidden"></div>
+
+    <!-- 좌측 사이드바 네비게이션 -->
+    <aside id="sidebar"
+      class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-72 sm:w-80 bg-animus-panel/95 lg:bg-animus-panel/70 backdrop-blur-md border-r border-animus-border overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shrink-0">
+      <div class="p-4 space-y-5">
+        <!-- 아카이브 상태 미니 패널 -->
+        <div class="p-3 rounded-lg bg-animus-bg/80 border border-animus-border/80 text-[11px] font-mono space-y-1.5">
+          <div class="flex justify-between text-animus-muted">
+            <span>ARCHIVE SUBJECT</span>
+            <span class="text-animus-gold font-semibold">천부(天符)의 연대기</span>
+          </div>
+          <div class="flex justify-between text-animus-muted">
+            <span>TIMELINE SPAN</span>
+            <span class="text-white">1851 — PRESENT</span>
+          </div>
+          <div class="flex justify-between text-animus-muted">
+            <span>CODEX EDITOR</span>
+            <span class="text-animus-cyan">S. HASTINGS</span>
+          </div>
+        </div>
+
+        <!-- 카테고리별 네비게이션 트리 (JS로 렌더링) -->
+        <nav id="sidebarNav" class="space-y-4 pb-8"></nav>
+      </div>
+    </aside>
+
+    <!-- 메인 아카이브 뷰어 -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-10 py-6 sm:py-8">
+      <!-- 상단 히스토리 & 브레드크럼 바 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-animus-border/70">
+        <div class="flex items-center gap-2">
+          <button id="btnBack" onclick="goHistory(-1)" disabled
+            class="px-2.5 py-1.5 rounded-lg border border-animus-border bg-animus-panel text-xs font-mono text-animus-muted hover:text-animus-cyan hover:border-animus-cyan/50 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1">
+            ← PREV
+          </button>
+          <button id="btnForward" onclick="goHistory(1)" disabled
+            class="px-2.5 py-1.5 rounded-lg border border-animus-border bg-animus-panel text-xs font-mono text-animus-muted hover:text-animus-cyan hover:border-animus-cyan/50 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1">
+            NEXT →
+          </button>
+          <div id="breadcrumb" class="ml-2 text-xs font-mono text-animus-muted flex items-center gap-1.5 flex-wrap"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="navigateTo('entries_index')"
+            class="px-3 py-1.5 rounded-lg bg-animus-cyan/10 border border-animus-cyan/30 text-animus-cyan hover:bg-animus-cyan/20 text-xs font-mono transition">
+            #01–#30 INDEX
+          </button>
+          <button onclick="navigateTo('timeline')"
+            class="px-3 py-1.5 rounded-lg bg-animus-gold/10 border border-animus-gold/30 text-animus-gold hover:bg-animus-gold/20 text-xs font-mono transition">
+            TIMELINE
+          </button>
+        </div>
+      </div>
+
+      <!-- 동적 문서 렌더링 영역 -->
+      <article id="docContainer" class="max-w-5xl mx-auto doc-enter"></article>
+
+      <!-- 푸터 -->
+      <footer class="max-w-5xl mx-auto mt-14 pt-6 border-t border-animus-border/60 text-xs font-mono text-animus-muted flex flex-col sm:flex-row justify-between items-center gap-2 pb-10">
+        <span>ANIMUS OS v11.0 // EAST ASIAN BROTHERHOOD ARCHIVE</span>
+        <span>"NOTHING IS TRUE, EVERYTHING IS PERMITTED."</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 설정 번호 요약 모달 팝업 (alert 대체) -->
+  <div id="entryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-xl bg-animus-panel border border-animus-cyan/50 shadow-2xl shadow-animus-cyan/10 overflow-hidden clip-corner">
+      <div class="px-5 py-3.5 bg-animus-bg border-b border-animus-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="modalEntryBadge" class="px-2 py-0.5 rounded bg-animus-cyan/15 border border-animus-cyan/40 text-animus-cyan font-mono text-xs font-bold"></span>
+          <span class="font-mono text-xs text-animus-muted">LORE ENTRY SUMMARY</span>
+        </div>
+        <button onclick="closeEntryModal()" class="text-animus-muted hover:text-white p-1 text-sm">✕</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <h3 id="modalEntryTitle" class="text-lg font-bold text-white"></h3>
+        <p id="modalEntryDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-animus-border/70">
+          <button id="modalJumpDocBtn"
+            class="px-3.5 py-2 rounded-lg bg-animus-cyan/15 border border-animus-cyan/40 text-animus-cyan hover:bg-animus-cyan/25 text-xs font-mono font-semibold transition">
+            관련 심화 문서로 이동 →
+          </button>
+          <button onclick="closeEntryModal(); navigateTo('entries_index')"
+            class="px-3.5 py-2 rounded-lg bg-animus-card border border-animus-border text-slate-300 hover:text-white text-xs font-mono transition">
+            전체 1~30번 인덱스 보기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. 1~30번 마스터 설정 데이터 (Entries 1–30)
+       ========================================================================= */
+    const LORE_ENTRIES = [
+      { id: 1, tag: '#01', era: '1909–1910', title: '토마스 \'중근\' 안의 하얼빈 의거와 뤼순 파문', doc: 'ahn_thomas', summary: '템플러 성향 가문 출신 전향자 토마스 안이 1909년 하얼빈에서 이토 히로부미를 저격하고, 1910년 뤼순 감옥에서 템플러주의를 지양한 《동양평화론》을 집필하다 \'가문 배신자 대표\' 자격으로 공식 파문 처형됨.' },
+      { id: 2, tag: '#02', era: '1902–1910', title: '제국익문사 창설과 의열단 계보', doc: 'brotherhood', summary: '고종이 형제단의 비밀 코칭을 받아 1902년 창설한 황실 직속 비밀 결사 제국익문사. 1910년 해체 후 망명한 요원들이 상하이 임시정부와 의열단의 뼈대가 됨.' },
+      { id: 3, tag: '#03', era: '고대–청대', title: '동아시아 고유 이수 유물: 천부삼인 / 삼종신기', doc: 'regalia', summary: '청동 거울(팔지경·미래 연산), 검(천부인검/초치검·에너지 병기), 방울·곡옥(팔우령/팔척경곡옥·집단 신경계 동기화)으로 구성된 독립형 이수 아티팩트 세트. 삼국시대와 원·명·청 건국에 영향.' },
+      { id: 4, tag: '#04', era: '1851–1864', title: '태평천국의 섬광과 대영제국 템플러의 일본 육성', doc: 'regalia', summary: '청대 말기 잠적했던 유물 조각을 중국 암살단이 비결사 인물 홍수전에게 투입했으나 광신적 폭주로 자멸. 이를 계기로 대영제국 템플러가 일본 제국을 대리인으로 육성함.' },
+      { id: 5, tag: '#05', era: '1920–1930', title: '비결사 영웅 김좌진의 공명과 산시역의 비극', doc: 'kim_park', summary: '비밀 결사를 모르는 순수 독립군 사령관 김좌진이 만주 성소 유물과 무의식적으로 공명해 1920년 청산리 대첩의 기적을 일으켰으나, 1930년 산시역에서 비극적 최후를 맞이함.' },
+      { id: 6, tag: '#06', era: '1919–1938', title: '제국익문사의 후신: 의열단(김원봉)', doc: 'kim_yun', summary: '1919년 약산 김원봉이 제국익문사 잔여 세력과 결합해 창단한 형제단 타격대. 초기에는 권총과 폭탄을 활용한 개별 암살·폭파 작전을 수행함.' },
+      { id: 7, tag: '#07', era: '1896–1949', title: '외로운 늑대이자 대멘토 \'김두성\' 김구와 한인애국단', doc: 'kim_koo', summary: '평생 특정 지부에 속하지 않고 홀로 움직였으나 실상은 전설의 수령 \'김두성\' 그 자체였던 김구. 한인애국단을 결성하고 1942년 김원봉에게 정체를 밝혀 광복군 대통합을 이룸.' },
+      { id: 8, tag: '#08', era: '1897–1903', title: '고종의 대한제국 선포와 상하이 덕화은행 기만전술', doc: 'gojong', summary: '유물 일부를 확보한 고종이 1897년 대한제국을 선포하고, 1903년 상하이 덕화은행에는 비자금만 예치해 유물을 숨긴 척 위장함으로써 1919년까지 유물을 한반도에 사수함.' },
+      { id: 9, tag: '#09', era: '1909 & 1919', title: '두 차례의 민중 양동작전 (호남 의병 & 3·1 운동)', doc: 'gojong', summary: '유물 은닉 및 대륙 반출을 위해 1909년 호남 의병 항쟁과 1919년 3·1 만세 운동이라는 거대한 민중 봉기를 전략적 양동작전으로 추동·활용함.' },
+      { id: 10, tag: '#10', era: '1924–1949', title: '중국 형제단 장제스와 김구(\'김두성\')의 대륙 연대', doc: 'sun_chiang', summary: '황포군관학교 훈련 지원과 1932년 윤봉길 의거 직후 성사된 김구-장제스 항일 대동맹, 1943년 카이로 회담 한국 독립 보장 관철.' },
+      { id: 11, tag: '#11', era: '1896', title: '치하포 사건과 고종의 직관적 구명', doc: 'kim_koo', summary: '이미 형제단원이던 청년 김창수(김구)가 왕실 유물 단서를 훔쳐 귀환하던 일본 템플러 쓰치다 조스케를 암살·회수하고 자수. 고종 본인의 순수 직관으로 사형이 정지됨.' },
+      { id: 12, tag: '#12', era: '1931–1932', title: '전향자 이중간첩 이봉창의 사쿠라다몬 잠입', doc: 'yun_lee', summary: '일본 템플러 간부의 양자(\'기노시타 쇼조\')로 정식 입단했으나 민족차별에 회의를 품고 안공근에게 포섭되어 전향. 1932년 1월 도쿄 사쿠라다몬 역잠입 작전 감행.' },
+      { id: 13, tag: '#13', era: '1919–1949', title: '대한민국 임시정부 비밀 성소와 황금기의 황혼', doc: 'brotherhood', summary: '3·1 운동으로 반출된 유물을 인수·관리한 임시정부 비밀 성소(초대 대통령 이승만은 몰랐음)와 1949년 장제스 대만 철수·김구 서거로 저문 동아시아 형제단 황금기.' },
+      { id: 14, tag: '#14', era: '1909–1942', title: '일본 템플러의 3대 초토화 수색 학살과 1942년 대통합', doc: 'manchukuo_scorched', summary: '천부삼인을 찾기 위해 일본 템플러가 자행한 1909 남한대토벌, 1920 간도참변, 1937 남경대학살의 저인망 수색 패턴과 1942년 충칭 형제단 대통합.' },
+      { id: 15, tag: '#15', era: '1921', title: '소통 단절이 부른 아군 오사: 자유시 참변', doc: 'svobodny', summary: '소련 볼셰비키에 침투한 러시아·고려공산당계 형제단이 자유시 독립군을 유물 귀순 부대로 착각해 무장 해제와 유물 인도를 요구하다 일으킨 비극적 아군 학살.' },
+      { id: 16, tag: '#16', era: '1851–현대', title: '메타 테마: 개인 자유 의지의 국가 주권 확장 딜레마', doc: 'overview', summary: '식민지 현실에서 개인의 자유를 지키기 위해 \'국가 주권\'으로 확장된 형제단 신조가 국가라는 통제 기계로 변질될 위험과, 초국가적 기업 시대의 한계를 해부함.' },
+      { id: 17, tag: '#17', era: '1896–1919', title: '유약한 군주 고종과 함녕전의 8시간', doc: 'gojong', summary: '아둔하고 유약했으나 손과 다리를 떨며 눈물로 밀서에 어새를 찍었고, 1919년 1월 21일 형제단원 앞에서 8시간을 망설이다 일제 독 커피 대신 스스로 독배를 마신 고종의 용기.' },
+      { id: 18, tag: '#18', era: '1930', title: '산시역 암살(박상실)과 북양군벌에 의한 유물 유실', doc: 'kim_park', summary: '소련 고려공산당계 형제단원 박상실이 김좌진을 암살해 유물을 회수했으나 직후 북양군벌에 체포·처형당했고, 이수 유물을 모르던 군벌의 무지 속에 유물이 유실됨.' },
+      { id: 19, tag: '#19', era: '1909–현대', title: '하얼빈 의거의 4대 의의 (A~D)', doc: 'harbin', summary: 'A. 극동 형제단 건재 선포 / B. 암살검 폐기·총기 채택(21세기 전기충격 암살검의 낭만 기원) / C. 초국적 기업 전까지 유효한 《동양평화론》 / D. 전향자(Converts) 인력풀 탄생.' },
+      { id: 20, tag: '#20', era: '1894–1925', title: '미확인 추정 멘토 쑨원(손문)', doc: 'sun_chiang', summary: '태평천국 이후 궤멸된 중국 형제단을 재건하고 장제스를 길러낸 암살단원으로 강력히 추정되나, 철저히 흔적을 지워 공식 물증은 부재한 미스터리 인물.' },
+      { id: 21, tag: '#21', era: '1938–1945', title: '《동양평화론》 기반 집단 의지 군대: 조선의용대·조선의용군', doc: 'kim_yun', summary: '중일전쟁 이후 개별 암살의 한계를 절감한 의열단이 《동양평화론》의 연대 철학에 기초해 개인 암살에서 \'집단 의지로 뭉친 무장 군대\'로 운용 방식을 전면 재편함.' },
+      { id: 22, tag: '#22', era: '1931–1945', title: '만주국 수립과 관동군 주력 배치의 진짜 목적', doc: 'manchukuo_scorched', summary: '1930년 산시역 이후 유물이 북양군벌 수중에 들어갔다는 첩보까지만 입수한 일본 템플러가, 만주 전역을 영구 수색하기 위해 만주국을 세우고 주력부대 관동군을 배치함.' },
+      { id: 23, tag: '#23', era: '1945', title: '일본 템플러의 허풍이 부른 원폭 투하와 GCHQ의 결론', doc: 'nuke_eagle', summary: '빈손이던 일본 템플러가 독일에 친 유물 보유 허풍이 베를린 함락 후 연합국에 노획되어 히로시마·나가사키 원폭 투하를 초래. 종전 후 영국 GCHQ는 \'유물은 헛소리\'로 판정.' },
+      { id: 24, tag: '#24', era: '1908–1920년대', title: '암살단 소문에 감화된 비결사 의거자들과 살부계', doc: 'non_affiliated', summary: '한반도에 퍼진 비밀 암살단 소문에서 영감을 얻어 지령 없이 스스로 행동한 비결사 인물들(전명운·장인환, 이재명, 친일파 아비 처단 결사 살부계). 모두 공식 암살단이 아님.' },
+      { id: 25, tag: '#25', era: '1919–1937', title: '1937년 상하이 전투의 진실과 윤봉길의 임정 구원', doc: 'manchukuo_scorched', summary: '임정은 1919년 유물을 만주 김좌진에게 맡겼고 1930년 유실 후 소멸 위기였으나 1932년 윤봉길 훙커우 의거로 장제스와 연계해 생존. 일제는 임정에 유물이 있다고 착각해 1937년 상하이 총력전을 벌임.' },
+      { id: 26, tag: '#26', era: '1945', title: 'OSS-광복군 독수리 작전 이면과 처칠의 비정한 침묵', doc: 'nuke_eagle', summary: '독수리 작전 이면의 시안 유물 탐색 및 원폭 실패 시 감응 능력자 광복군 본토 암살 구상. GCHQ 보고 후 기밀 파기. 1916년 리디아 프라이 공조로 진실을 알던 처칠의 침묵으로 한국 승전국 탈락.' },
+      { id: 27, tag: '#27', era: '1936–현대', title: '서안 사건, 타이베이 고궁박물원 대이동, 미확인 추정 영역', doc: 'xian_taipei', summary: '동북군 창고 따라 서안으로 간 유물이 1936 서안 사건과 1949 내전 역전을 이끎. 장제스는 고궁박물원 국보 상자에 유물을 은닉해 대만으로 반출(TSMC 너머의 집착 원인). 1958–1989 대약진·문혁·천안문 가설은 미확인.' },
+      { id: 28, tag: '#28', era: '1945–1991+', title: '냉전 대리전, 중동 지부 타락, 앱스테르고 전환 지체', doc: 'brotherhood', summary: '미국이 《동양평화론》 무장 결사를 스탈린 소련 견제 대리전에 소모시키며 중동 지부가 무자헤딘·탈레반·알카에다로 타락. 이 퇴락으로 1991년 소련 붕괴 후 앱스테르고 전환에 초기 대응 실패.' },
+      { id: 29, tag: '#29', era: '1911', title: '쑨원의 자금성 고궁박물원 개방 위장 조치', doc: 'sun_chiang', summary: '1911년 신해혁명 직후 쑨원이 북양군벌(위안스카이)의 자금성 지하 성소 수색을 막기 위해 대중 공개 박물관으로 전환한 선제적 사회적 위장막 추정. 위안스카이는 눈치채지 못함.' },
+      { id: 30, tag: '#30', era: '1938–1942', title: '조선의용대 노선 분화와 마오쩌둥의 \'혹시 하는 마음\'', doc: 'kim_yun', summary: '김원봉(\'유물 무관 비밀 전쟁\')과 윤세주 계보(\'화북 유물 수복\')의 실질적 분화. 팔로군 연대로 유물 정보를 접한 유물론자 마오쩌둥은 괴력난신이라 일축하면서도 내심 \'혹시 하는 마음\'을 품음.' }
+    ];
+
+    /* =========================================================================
+       2. 사이드바 네비게이션 구조
+       ========================================================================= */
+    const NAV_GROUPS = [
+      {
+        title: '00. 개요 및 철학',
+        items: [
+          { id: 'overview', code: '00A', label: '핵심 철학 & 트릴로지 3부작' },
+          { id: 'harbin', code: '00B', label: '하얼빈 4대 의의 & 조직 진화' },
+          { id: 'timeline', code: '00C', label: '통합 비밀 연대기 (1851–현대)' },
+          { id: 'entries_index', code: '00D', label: '1~30번 설정 마스터 인덱스' }
+        ]
+      },
+      {
+        title: '01. 이수 유물 & 문헌',
+        items: [
+          { id: 'regalia', code: '01A', label: '천부삼인 / 삼종신기', accent: 'gold' },
+          { id: 'peace_treatise', code: '01B', label: '《동양평화론》' }
+        ]
+      },
+      {
+        title: '02. 비밀 결사 & 세력',
+        items: [
+          { id: 'brotherhood', code: '02A', label: '동아시아 형제단 & 냉전 타락' },
+          { id: 'non_affiliated', code: '02B', label: '비결사 모방자 & 살부계' },
+          { id: 'templars', code: '02C', label: '템플 기사단 · GCHQ · 앱스테르고' }
+        ]
+      },
+      {
+        title: '03. 인물 아카이브',
+        items: [
+          { id: 'gojong', code: '03A', label: '고종 황제' },
+          { id: 'ahn_thomas', code: '03B', label: '토마스 \'중근\' 안 (안중근)' },
+          { id: 'kim_koo', code: '03C', label: '백범 김구 / \'김두성\'' },
+          { id: 'kim_yun', code: '03D', label: '김원봉 & 윤세주' },
+          { id: 'yun_lee', code: '03E', label: '윤봉길 & 이봉창' },
+          { id: 'sun_chiang', code: '03F', label: '쑨원 & 장제스' },
+          { id: 'kim_park', code: '03G', label: '김좌진 & 박상실' },
+          { id: 'mao_churchill', code: '03H', label: '마오쩌둥 & 윈스턴 처칠' }
+        ]
+      },
+      {
+        title: '04. 주요 사건 & 작전',
+        items: [
+          { id: 'manchukuo_scorched', code: '04A', label: '만주국 · 상하이 전투 · 잿더미 수색' },
+          { id: 'svobodny', code: '04B', label: '1921년 자유시 참변' },
+          { id: 'nuke_eagle', code: '04C', label: '원폭 투하 & OSS 독수리 작전' },
+          { id: 'xian_taipei', code: '04D', label: '서안 · 타이베이 & 미확인 영역', accent: 'crimson' }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       3. 통합 비밀 연대기 데이터 (필터링 지원)
+       ========================================================================= */
+    const TIMELINE_DATA = [
+      { period: '1851–1911', year: '1851–1864', official: '청나라 태평천국 운동 발발 및 멸망', secret: '중국 암살단이 비결사 인물 홍수전에게 불완전한 천부삼인 조각을 투입하나 자멸함. 대영제국 템플러가 유물 수색을 위해 일본 제국 템플러를 대리인으로 육성함.', tags: [3, 4] },
+      { period: '1851–1911', year: '1894–1896', official: '흥중회 창립(1894), 청계동 은신(1895), 치하포 사건(1896)', secret: '대륙에서 쑨원(추정 멘토)이 중국 형제단을 재건하고 장제스를 길러냄. 한반도에서는 안중근이 김구를 만나 가문과 함께 전향(전향자 인력풀 효시)하고, 김창수(김구)가 쓰치다 조스케를 암살해 유물 단서를 회수한 뒤 고종 본인의 직관적 결단으로 구명됨.', tags: [1, 7, 11, 17, 19, 20] },
+      { period: '1851–1911', year: '1897–1903', official: '대한제국 선포(1897), 상하이 비자금 예치(1903)', secret: '유물 일부를 확보한 고종이 형제단의 코칭을 받아 제국익문사(1902)와 상하이 덕화은행 기만전술(1903)을 눈물로 어새를 찍어 승인하며 유물을 1919년까지 한반도에 사수함.', tags: [2, 8, 13, 17] },
+      { period: '1851–1911', year: '1908–1911', official: '스티븐스 저격(1908), 하얼빈 의거(1909), 안중근 순국(1910), 신해혁명(1911)', secret: '호남 의병 양동작전과 남한대토벌을 뚫고 토마스 안이 하얼빈에서 권총으로 이토를 저격해 극동 형제단의 건재와 화기 전술 전환을 선포하고, 뤼순 감옥에서 《동양평화론》을 남긴 채 파문·처형당함. 암살단 소문에 감화된 비결사 의거자(전명운·장인환, 이재명) 등장. 1911년 신해혁명 직후 쑨원은 위안스카이로부터 자금성 지하 성소를 숨기기 위해 고궁박물원 대중 개방 위장 조치를 단행함.', tags: [1, 2, 9, 14, 19, 24, 29] },
+      { period: '1919–1932', year: '1919–1921', official: '고종 승하 및 3·1 운동(1919), 청산리 대첩·간도참변(1920), 자유시 참변(1921)', secret: '고종이 형제단원 앞에서 8시간 망설이다 스스로 독을 마시고 자살해 3·1 운동을 촉발함. 유물이 상하이를 거쳐 만주 비밀 성소(김좌진 경비)로 이관되어 청산리의 기적을 일으키자 일본 템플러가 간도참변을 자행함. 소련계 형제단의 오해로 자유시 참변이 발생하고, 한반도에는 암살단 소문에 감화된 살부계 소문이 퍼짐.', tags: [5, 6, 9, 13, 14, 15, 17, 24, 25] },
+      { period: '1919–1932', year: '1930–1932', official: '산시역 피격(1930), 만주사변·만주국(1931–32), 사쿠라다몬·홍커우 의거(1932)', secret: '소련계 형제단 박상실이 김좌진을 암살해 유물을 회수하나 북양군벌에 체포·처형당하며 유물이 유실됨. 수호할 유물을 잃어 소멸 위기였던 임시정부는 이봉창(전향자)과 윤봉길의 홍커우 의거를 계기로 장제스(중국 형제단)와 생명선을 연결해 기사회생함. 일본 템플러는 북양군벌이 유물을 쥔 줄 오판해 만주국을 세우고 관동군 주력부대를 배치함.', tags: [5, 10, 12, 18, 22, 25] },
+      { period: '1936–1945', year: '1936–1942', official: '서안 사건(1936), 상하이 전투·남경대학살(1937), 조선의용대 창설(1938), 광복군 합류(1942)', secret: '동북군 창고를 따라 서안으로 흘러간 유물이 서안 사건에서 마오쩌둥의 기사회생과 제2차 국공합작을 이끔. 일본 템플러는 임정이 유물을 보호한다고 착각해 상하이 전투 총력전과 남경대학살을 자행하나 빈 성소만 두드림. 의열단은 《동양평화론》에 기초해 집단 의지의 군대(조선의용대·조선의용군)로 재편된 뒤, 유물 무관 비밀 전쟁(김원봉)과 화북 유물 수복(윤세주 계보)으로 분화함. 팔로군 연대로 유물 정보를 접한 마오쩌둥은 괴력난신이라 일축하면서도 혹시 하는 마음을 품음. 1942년 김두성의 정체를 확인한 김원봉 본대가 충칭 광복군과 대통합함.', tags: [6, 7, 14, 21, 25, 27, 30] },
+      { period: '1936–1945', year: '1945', official: '독수리 작전 추진, 베를린 함락(5월), 히로시마·나가사키 원폭 및 광복(8월)', secret: 'OSS-광복군 독수리 작전 이면에 시안 유물 탐색 및 광복군 감응 능력자 일본 본토 암살 구상이 추진됨. 일본 템플러가 독일에 친 유물 보유 허풍이 베를린 함락 후 연합국에 노획되어 히로시마·나가사키 원폭 투하를 초래함. 종전 후 영국 GCHQ가 유물은 헛소리였다고 결론 내리자 미국은 독수리 작전 기밀을 전면 파기함. 1916년 리디아 프라이 공조로 진실을 알던 처칠이 대영제국 식민지 유지를 위해 침묵하면서 한국이 승전국 명단에서 탈락하고 장제스가 한탄함.', tags: [23, 26] },
+      { period: '1949–현대', year: '1949–1989', official: '국공내전 역전 및 대만 천도(1949), 경교장 서거(1949), 냉전 대리전, 대약진·문혁·천안문', secret: '장제스가 대만으로 철수하며 고궁박물원 수십만 점 국보 상자 속에 유물 파츠를 은닉 반출함(중국이 TSMC 너머 대만을 포기 못 하는 심층 원인). 1949년 김구의 서거로 황금기가 저물고, 냉전기 미국이 무장 결사를 대리전에 소모시키며 중동 지부가 무자헤딘·탈레반·알카에다로 타락함. ※ 1958–1989년 대약진운동 재유실, 문화대혁명 수색, 천안문 양동작전 가설은 증거·기록 없는 영구 미제 추정 영역.', tags: [7, 10, 27, 28], warning: true },
+      { period: '1949–현대', year: '1991–현대', official: '소련 붕괴(1991), 글로벌 초국가 기업 시대 및 대만 해협 긴장', secret: '1991년 소련 붕괴 후 템플러가 이념에서 초국가적 기업(앱스테르고)으로 진화할 때 퇴락한 형제단은 초기 대응에 실패함. 21세기 현대 형제단은 애니머스로 조상의 기술을 학습하고 전기충격 암살검의 낭만을 되살려 새로운 비밀 전쟁을 이어감.', tags: [16, 19, 27, 28] }
+    ];
+
+    /* =========================================================================
+       4. 위키 문서 데이터베이스 (전체 1~30번 마스터 통합 바이블 VER 11.0 수록)
+       ========================================================================= */
+    const DOCS = {
+      overview: {
+        code: 'FILE-00A',
+        category: '00. 개요 및 철학',
+        title: '핵심 철학 & 트릴로지 3부작 구조',
+        subtitle: '동방의 그림자: 천부(天符)의 연대기 (1851–현대)',
+        entries: [1, 16, 17, 19, 21, 24, 26, 28, 30],
+        content: `
+          <!-- 대표 인용구 -->
+          <blockquote class="my-6 p-5 rounded-xl bg-animus-card/90 border-l-4 border-animus-gold shadow-lg">
+            <p class="text-base sm:text-lg text-white font-medium leading-relaxed italic">
+              "질서라는 이름의 족쇄가 인간의 영혼을 짓누를 때, 그림자 속의 칼날은 기꺼이 역사의 물줄기를 바꾼다. 그러나 진정한 평화는 칼날이 아닌, 각자의 자유 의지가 스스로 세운 연대 위에서만 숨 쉴 수 있다."
+            </p>
+            <footer class="mt-3 text-xs font-mono text-animus-gold">
+              — <span class="wiki-link-gold" data-link="ahn_thomas">토마스 '중근' 안(Thomas "Jung-geun" Ahn)</span>, <span class="wiki-link" data-link="peace_treatise">《동양평화론》</span> 초고 미수록 단상 (1910)
+            </footer>
+          </blockquote>
+
+          <section class="space-y-4">
+            <h2 class="text-xl font-bold text-animus-cyan border-b border-animus-border pb-2">1. 메타 테마: 개인의 자유 의지에서 '국가 주권'으로</h2>
+            <p class="text-slate-300 leading-relaxed">
+              기존 《어쌔신 크리드》 시리즈가 서구 개인주의 맥락에서 <strong>'개인의 자유 의지 vs 집단적 통제'</strong>라는 이분법에 집중해 왔다면, 본 연대기는 제국주의 침탈기 동아시아와 20세기 냉전사를 무대로 삼아 <strong>"개인의 자유 의지가 '민족의 자주와 국가의 주권(National Sovereignty)'이라는 거시적 단위로 확장될 때 어떤 철학적 딜레마와 파국이 발생하는가?"</strong>를 정면으로 해부한다.
+            </p>
+            <p class="text-slate-300 leading-relaxed">
+              서문과 목차만 남은 <span class="wiki-link" data-link="peace_treatise">《동양평화론》</span>은 20세기 내내 '국가 단위에서의 자유'라는 암살단의 새로운 철학으로 기능했고, 1938년 이후 <span class="wiki-link" data-link="kim_yun">의열단이 조선의용대·조선의용군이라는 '집단 의지의 무장 군대'</span>로 재편되는 사상적 토대가 되었다. 그러나 1945년 종전 이후 냉전 체제 속에서 이 무장 결사 네트워크가 미국의 대리전에 소모되며 <span class="wiki-link" data-link="brotherhood">중동·중앙아시아 지부의 타락(무자헤딘·탈레반·알카에다)</span>으로 변질되었고, 1991년 소련 붕괴 후 템플러가 이념 국가에서 초국가적 기업(<span class="wiki-link" data-link="templars">앱스테르고 인더스트리</span>)으로 전환하면서 '국가 단위의 자유' 패러다임은 완전히 새로운 시련을 맞이한다.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+                <div class="text-xs font-mono text-animus-cyan mb-1">DILEMMA 01 // 자유와 국가</div>
+                <h3 class="font-bold text-white mb-1.5">자유를 위한 국가, 국가에 의한 억압</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">식민지 백성 개개인의 자유를 수호하기 위해 '국가(대한제국·임시정부)'의 독립은 필수 전제이지만, 국가라는 거대한 기계가 형성되는 순간 그 역시 템플러적 통제 장치로 변질될 위험을 안고 있다.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+                <div class="text-xs font-mono text-animus-cyan mb-1">DILEMMA 02 // 불완전한 연대</div>
+                <h3 class="font-bold text-white mb-1.5">약자의 마지막 용기 (<span class="wiki-link" data-link="gojong">고종</span>)</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">아둔하고 유약했던 군주 고종이 자신의 한계를 자각하면서도 모자라는 용기를 짜내어, 1919년 형제단원 앞에서 8시간의 공포를 이겨낸 끝에 스스로 독배를 들어 올림으로써 3·1 운동의 불씨를 지핀 비극.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+                <div class="text-xs font-mono text-animus-cyan mb-1">DILEMMA 03 // 군대와 노선 분화</div>
+                <h3 class="font-bold text-white mb-1.5">집단 의지의 군대 & 유물 집착</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">개별 암살에서 <span class="wiki-link" data-link="kim_yun">조선의용군</span>이라는 군대로의 진화, 그리고 '유물 무관 비밀 전쟁(김원봉)'과 '화북 유물 수복 집중(윤세주 계보)' 사이의 갈림길.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+                <div class="text-xs font-mono text-animus-cyan mb-1">DILEMMA 04 // 그림자의 메아리</div>
+                <h3 class="font-bold text-white mb-1.5">조직 밖으로 번진 소문 (<span class="wiki-link" data-link="non_affiliated">살부계 등</span>)</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">공식 입단이나 훈련을 받지 않은 평범한 인물들(전명운·장인환, 이재명, 살부계)이 암살단 소문에 감화되어 스스로 칼과 총을 든 현상은 신조의 승리인가, 통제되지 않은 파편인가?</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="mt-8 space-y-4">
+            <h2 class="text-xl font-bold text-animus-gold border-b border-animus-border pb-2">2. 트릴로지 3부작 아크 구성안 (Background Lore)</h2>
+            <p class="text-xs font-mono text-animus-muted">
+              ※ 본 마스터 바이블은 배경 설정집으로서 실존 역사 인물과 거시적 비밀 전쟁의 서사에 집중한다. 플레이어블 캐릭터(PC)는 제1부의 글로벌 도입부 역할을 맡는 예수회 사제(비혈통 유품 DNA 추출 프로토콜)를 제외하고, 제2·3부에서는 공백(미기록 요원)으로 비워둔다.
+            </p>
+
+            <div class="space-y-4">
+              <div class="p-5 rounded-xl bg-animus-card border border-animus-cyan/35 relative overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-animus-cyan/15 text-animus-cyan font-mono text-xs font-bold">PART I // 1895–1921</span>
+                  <span class="text-xs font-mono text-animus-muted">PC: 예수회 소속 형제단 사제 (실존 빌렘 신부는 비결사 원형 보존)</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">《어쌔신 크리드: 제국주의 (Imperialism)》</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  한반도·하얼빈·뤼순·자유시를 무대로 1895년 청계동, 1896년 <span class="wiki-link" data-link="kim_koo">치하포 사건</span>, 1902년 <span class="wiki-link" data-link="brotherhood">제국익문사</span>, 1909년 <span class="wiki-link" data-link="harbin">하얼빈 의거</span>와 1910년 뤼순 파문(<span class="wiki-link" data-link="peace_treatise">《동양평화론》</span>), 1919년 <span class="wiki-link" data-link="gojong">함녕전의 8시간</span>과 3·1 운동 유물 반출, 1920년 청산리·간도참변, 1921년 <span class="wiki-link" data-link="svobodny">자유시 참변</span> 및 1920년대 경성의 <span class="wiki-link" data-link="non_affiliated">'살부계' 소문</span>까지 다룬다.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-xl bg-animus-card border border-animus-gold/35 relative overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-animus-gold/15 text-animus-gold font-mono text-xs font-bold">PART II // 1930–1937</span>
+                  <span class="text-xs font-mono text-animus-muted">PC: 공백 (미기록 현장 요원)</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">《어쌔신 크리드: 반격의 봉화 / 그림자의 가면》</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  만주·상하이·도쿄·서안·난징을 무대로 1930년 <span class="wiki-link" data-link="kim_park">산시역 암살과 북양군벌의 유물 유실</span>, 1931–1932년 <span class="wiki-link" data-link="manchukuo_scorched">만주국 수립과 관동군 주력 배치</span>, 소멸 위기의 임시정부를 구원한 1932년 <span class="wiki-link" data-link="yun_lee">이봉창(사쿠라다몬)·윤봉길(홍커우 의거)</span>과 <span class="wiki-link" data-link="sun_chiang">장제스 동맹</span>, 1936년 <span class="wiki-link" data-link="xian_taipei">서안 사건</span>의 역전, 그리고 빈 성소를 노린 1937년 <span class="wiki-link" data-link="manchukuo_scorched">상하이 전투 총력전과 남경대학살</span>을 다룬다.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-xl bg-animus-card border border-animus-crimson/40 relative overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-animus-crimson/15 text-animus-crimson font-mono text-xs font-bold">PART III // 1938–현대</span>
+                  <span class="text-xs font-mono text-animus-muted">PC: 공백 (미기록 현장 요원)</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">《어쌔신 크리드: 광복 (Light Bringers) / 집단 의지》</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  한커우·화북·충칭·도쿄만·타이베이·서울을 무대로 1938년 <span class="wiki-link" data-link="kim_yun">조선의용대·조선의용군 재편과 노선 분화(김원봉 vs 윤세주 계보·팔로군 마오쩌둥 접촉)</span>, 1942년 충칭 한국광복군 대통합, 1945년 <span class="wiki-link" data-link="nuke_eagle">OSS 독수리 작전 이면과 일본 템플러의 허풍이 부른 히로시마·나가사키 원폭, GCHQ의 결론과 처칠의 침묵</span>, 1949년 <span class="wiki-link" data-link="xian_taipei">타이베이 고궁박물원 대이동</span> 및 경교장 서거, 냉전기 <span class="wiki-link" data-link="brotherhood">중동 지부 타락</span>과 1991년 앱스테르고 전환, 그리고 현대 에필로그(대약진·문혁·천안문 미확인 추정 복선)로 대단원을 장식한다.
+                </p>
+              </div>
+            </div>
+          </section>
+        `,
+        codex: `자, 여기 극동 아카이브 1번부터 30번까지 싹 다 긁어모았어. 다들 역사 교과서에 박제된 근엄한 위인 사진이나 사건 연표만 떠올리겠지만, 유전 기억을 뜯어보면 꽤나 처절하고, 가끔은 헛발질도 많이 했고, 무엇보다 지독하게 인간적이었지. 영국인인 내가 대영제국 템플러 선배들과 처칠 총리, GCHQ 선배들의 뒤통수까지 죄다 폭로하자니 기분이 묘하긴 한데… 어쨌든 커피 한 잔 더 내리기 전에 마저 읽어봐. 특히 1919년산 커피는 절대 사양이고.`
+      },
+
+      harbin: {
+        code: 'FILE-00B',
+        category: '00. 개요 및 철학',
+        title: '하얼빈 의거의 4대 의의 & 조직 진화',
+        subtitle: '20세기 비밀 전쟁의 지정학·무기·사상·인사적 대격변 (1909–현대)',
+        entries: [1, 2, 6, 12, 19, 21, 28, 30],
+        content: `
+          <section class="space-y-4">
+            <h2 class="text-xl font-bold text-animus-cyan border-b border-animus-border pb-2">1. 하얼빈 의거의 4대 의의 (1909년 10월 26일)</h2>
+            <p class="text-slate-300 leading-relaxed">
+              <span class="wiki-link" data-link="ahn_thomas">토마스 '중근' 안</span>의 하얼빈 의거는 단순한 요인 암살을 넘어, 20세기 비밀 전쟁(Secret War)의 규칙 자체를 송두리째 바꾼 네 가지 이정표를 세웠다.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-cyan/30">
+                <span class="text-xs font-mono text-animus-cyan font-bold">SIGNIFICANCE A // 지정학적 전환</span>
+                <h3 class="text-base font-bold text-white mt-1 mb-2">극동 형제단의 건재 선포</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">1864년 태평천국 참패 이후 궤멸된 것으로 여겨지던 극동 형제단이, 고종의 비밀 거점(<span class="wiki-link" data-link="brotherhood">제국익문사</span>)·대멘토 <span class="wiki-link" data-link="kim_koo">'김두성'(김구)</span>·대륙의 <span class="wiki-link" data-link="sun_chiang">중국 형제단</span>을 축으로 건재함을 템플러 연합에 각인시켰다.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-cyan/30">
+                <span class="text-xs font-mono text-animus-cyan font-bold">SIGNIFICANCE B // 무기·전술 전환</span>
+                <h3 class="text-base font-bold text-white mt-1 mb-2">암살검 폐기·화기 채택 & 21세기 낭만의 기원</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">근대 전장에 맞춰 전통 냉병기(암살검)를 버리고 <strong>브라우닝 권총과 폭탄</strong>을 주력 무장으로 채택했다. 훗날 21세기 현대 형제단이 다시 <strong>전기충격 암살검</strong>을 착용하게 된 것은, 애니머스로 조상의 유전 기억 속 암살 기술을 체득한 실전 역량과 사라진 황금기에 대한 <strong>과거의 낭만</strong>이 결합한 산물이다.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-gold/30">
+                <span class="text-xs font-mono text-animus-gold font-bold">SIGNIFICANCE C // 사상적 전환</span>
+                <h3 class="text-base font-bold text-white mt-1 mb-2">20세기를 관통한 《동양평화론》</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">비록 서문과 목차만 남았으나 <span class="wiki-link" data-link="peace_treatise">《동양평화론》</span>은 20세기 내내 '국가 단위에서의 자유'라는 철학적 지표로 작동했다. 이 틀은 20세기 후반 <strong>초국가적 기업(앱스테르고)</strong>이 등장해 국가 주권을 무력화하기 전까지 유효했다.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-gold/30">
+                <span class="text-xs font-mono text-animus-gold font-bold">SIGNIFICANCE D // 조직·인사 전환</span>
+                <h3 class="text-base font-bold text-white mt-1 mb-2">'전향자(Converts)' 인력풀의 탄생</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">템플러 성향 가문이었던 안중근과 형제들(안정근·안공근)의 전향을 기점으로, 템플러의 내부 보안 프로토콜을 꿰뚫고 있는 <strong>전향자</strong>들이 핵심 전력으로 부상했다. 안공근에게 포섭되어 사쿠라다몬으로 역잠입한 <span class="wiki-link" data-link="yun_lee">이봉창</span>이 대표적 결실이다.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="mt-8 space-y-4">
+            <h2 class="text-xl font-bold text-animus-cyan border-b border-animus-border pb-2">2. 동아시아 형제단의 5단계 운용 패러다임 진화</h2>
+            <ol class="space-y-3">
+              <li class="p-4 rounded-xl bg-animus-card border-l-4 border-slate-500">
+                <div class="text-xs font-mono text-animus-muted">PHASE 01 (~1909)</div>
+                <div class="font-bold text-white">전통 첩보 암살단</div>
+                <p class="text-sm text-slate-300 mt-1">제국익문사를 중심으로 한 황실 비호 아래 은밀한 첩보와 근접 암살을 수행하던 전통 비밀 결사.</p>
+              </li>
+              <li class="p-4 rounded-xl bg-animus-card border-l-4 border-animus-cyan">
+                <div class="text-xs font-mono text-animus-cyan">PHASE 02 (1909–1930년대 후반)</div>
+                <div class="font-bold text-white">근대 화기 기반의 개별 암살 점조직</div>
+                <p class="text-sm text-slate-300 mt-1">암살검을 폐기하고 브라우닝 권총과 폭탄을 채택하여, 초기 의열단과 한인애국단이 요인 암살 및 통치 기관 폭파라는 개별적 핀포인트 타격을 수행.</p>
+              </li>
+              <li class="p-4 rounded-xl bg-animus-card border-l-4 border-animus-gold">
+                <div class="text-xs font-mono text-animus-gold">PHASE 03 (1938–1945)</div>
+                <div class="font-bold text-white">《동양평화론》 기반 '집단 의지' 무장 군대와 노선 분화</div>
+                <p class="text-sm text-slate-300 mt-1">의열단이 개별 암살을 접고 <span class="wiki-link" data-link="kim_yun">조선의용대·조선의용군·한국광복군</span>이라는 정규·준정규 군대로 재편. 이후 김원봉('유물 무관 비밀 전쟁')과 윤세주 계보('화북 유물 수복')로 분화.</p>
+              </li>
+              <li class="p-4 rounded-xl bg-animus-card border-l-4 border-animus-crimson">
+                <div class="text-xs font-mono text-animus-crimson">PHASE 04 (1945–1991)</div>
+                <div class="font-bold text-white">냉전 대리전 소모와 형제단의 퇴락</div>
+                <p class="text-sm text-slate-300 mt-1">워싱턴이 무장 결사 네트워크를 스탈린 소련 견제 대리전에 소모시키며 <span class="wiki-link" data-link="brotherhood">중동·중앙아시아 지부가 무자헤딘·탈레반·알카에다로 타락</span>, 전 세계 형제단의 단절과 퇴락을 초래.</p>
+              </li>
+              <li class="p-4 rounded-xl bg-animus-card border-l-4 border-emerald-400">
+                <div class="text-xs font-mono text-emerald-400">PHASE 05 (1991–현대)</div>
+                <div class="font-bold text-white">초국가적 기업 시대의 현대 점조직</div>
+                <p class="text-sm text-slate-300 mt-1">1991년 소련 붕괴 후 템플러의 앱스테르고 전환에 초기 대응 실패 후, 애니머스로 조상의 기술을 학습하고 전기충격 암살검의 낭만을 되살린 소규모 점조직으로 재편.</p>
+              </li>
+            </ol>
+          </section>
+        `,
+        codex: `요즘 우리 신입 애들이 손목에 차고 다니는 전기충격 암살검 있잖아? 다들 그게 최첨단이라서 쓰는 줄 아는데 천만의 말씀이야. 1909년 하얼빈에서 토마스 안이 브라우닝 권총 방아쇠를 당긴 순간부터, 실전 효율에선 이미 총과 폭탄이 냉병기를 압도했거든. 지금 다시 암살검을 차는 건 앱스테르고 감시망 뚫고 애니머스로 유전 기억을 배운 현대 요원들의 실전 감각에, 사라진 황금기 암살단을 그리워하는 복고풍 낭만이 섞인 결과물이지.`
+      },
+
+      timeline: {
+        code: 'FILE-00C',
+        category: '00. 개요 및 철학',
+        title: '통합 비밀 연대기 (1851–현대)',
+        subtitle: '표면의 공식 역사(Official History) vs 비밀 전쟁의 진실(Secret History)',
+        entries: [3, 4, 11, 17, 18, 19, 21, 22, 23, 25, 26, 27, 28, 29, 30],
+        isTimeline: true,
+        content: '',
+        codex: `표면 역사랑 비밀 역사를 나란히 붙여놓고 보면 진짜 가관이야. 공식 역사책에선 '외교적 오판'이나 '우연한 암살'로 퉁치고 넘어간 사건들 뒤에, 죄다 이 쇳덩어리 세 개(천부삼인)를 둘러싼 피비린내 나는 쟁탈전과 어처구니없는 오해, 그리고 허풍이 숨어 있거든.`
+      },
+
+      entries_index: {
+        code: 'FILE-00D',
+        category: '00. 개요 및 철학',
+        title: '1~30번 설정 마스터 인덱스',
+        subtitle: 'VER 11.0 기준 전체 30개 핵심 로어(Lore) 목록 및 필터링',
+        entries: Array.from({ length: 30 }, (_, i) => i + 1),
+        isIndex: true,
+        content: '',
+        codex: `1번부터 30번까지 빠짐없이 정리해 뒀어. 번호 배지를 클릭하거나 키워드로 걸러보면 어느 시대에 누가 어떤 사고를 쳤는지 한눈에 들어올 거야.`
+      },
+
+      regalia: {
+        code: 'FILE-01A',
+        category: '01. 이수 유물 & 문헌',
+        title: '천부삼인 / 삼종신기 (The Three Heavenly Regalia)',
+        subtitle: '독립형 동아시아 이수(Isu) 물리·정신 공명 아티팩트 세트',
+        entries: [3, 4, 8, 13, 18, 22, 23, 25, 26, 27, 29],
+        content: `
+          <section class="space-y-4">
+            <h2 class="text-xl font-bold text-animus-gold border-b border-animus-border pb-2">1. 유물의 정체와 3대 구성 파츠</h2>
+            <p class="text-slate-300 leading-relaxed">
+              한반도에서는 <strong>천부삼인(天符三印)</strong>, 일본 열도에서는 <strong>삼종신기(三種の神器)</strong>로 불리는 세 점의 독립형 동아시아 이수 아티팩트 세트. 서구권의 정신 지배용 '에덴의 사과'와는 계통이 다른 별개의 물리·정신 공명 유물군으로, 세 점이 결합할 때 완전한 연산력과 통제력을 발휘한다.
+            </p>
+            <div class="overflow-x-auto rounded-xl border border-animus-gold/30 bg-animus-card">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-animus-bg/90 text-animus-gold font-mono text-xs uppercase border-b border-animus-border">
+                  <tr>
+                    <th class="px-4 py-3">구성 유물</th>
+                    <th class="px-4 py-3">한반도 / 일본 명칭</th>
+                    <th class="px-4 py-3">이수 기술적 기능 및 특성</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-animus-border/60 text-slate-300">
+                  <tr>
+                    <td class="px-4 py-3 font-bold text-white">청동 거울</td>
+                    <td class="px-4 py-3 text-animus-gold font-medium">팔지경(다뉴세문경) / 팔지경</td>
+                    <td class="px-4 py-3">이수 문명의 지식과 확률적 미래 연산 시뮬레이션을 투영하는 인터페이스 장치.</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-bold text-white">검</td>
+                    <td class="px-4 py-3 text-animus-gold font-medium">천부인검 / 초치검</td>
+                    <td class="px-4 py-3">고밀도 에너지를 방출해 물리적 방어선을 붕괴시키고 전장의 전투 의지를 증폭하는 병기형 유물.</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-bold text-white">방울 · 곡옥</td>
+                    <td class="px-4 py-3 text-animus-gold font-medium">팔우령 / 팔척경곡옥</td>
+                    <td class="px-4 py-3">파동과 주파수를 조율하여 인간의 신경계와 집단 심리를 동기화하거나 타 유물의 간섭을 제어하는 조율 장치.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="mt-8 space-y-4">
+            <h2 class="text-xl font-bold text-animus-cyan border-b border-animus-border pb-2">2. 170년의 이동 궤적 (1851–현대)</h2>
+            <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
+              <li class="p-3.5 rounded-lg bg-animus-card border border-animus-border">
+                <strong class="text-animus-gold">고대 ~ 청대 & 1911년 자금성 위장:</strong> 삼국시대 및 원·명·청 건국에 영향을 미친 뒤 18세기 말 건륭제 시기 자금성 비밀 서고에서 잠적. 1911년 신해혁명 직후 <span class="wiki-link" data-link="sun_chiang">쑨원</span>이 위안스카이의 수색을 막기 위해 자금성을 고궁박물원으로 개방 위장함.
+              </li>
+              <li class="p-3.5 rounded-lg bg-animus-card border border-animus-border">
+                <strong class="text-animus-gold">1851–1864 태평천국의 섬광:</strong> 위기에 몰린 중국 암살단이 비결사 인물 홍수전에게 불완전한 유물 조각을 투입했으나 광신적 폭주로 자멸, 대영제국 템플러가 일본 제국을 대리인으로 육성하는 계기가 됨.
+              </li>
+              <li class="p-3.5 rounded-lg bg-animus-card border border-animus-border">
+                <strong class="text-animus-gold">1896–1919 한반도 사수와 기만전술:</strong> 1896년 <span class="wiki-link" data-link="kim_koo">치하포 작전</span>으로 단서를 회수해 <span class="wiki-link" data-link="gojong">고종</span>이 일부를 확보(1897). 1903년 상하이 덕화은행에는 비자금만 예치하고 유물을 숨긴 척 기만전술을 펼쳐 1919년까지 한반도 성소에서 사수함.
+              </li>
+              <li class="p-3.5 rounded-lg bg-animus-card border border-animus-border">
+                <strong class="text-animus-gold">1919–1930 만주 성소 이관과 북양군벌 유실:</strong> 1919년 3·1 운동 양동작전으로 상하이에 반출된 직후 안전한 만주 성소로 옮겨 <span class="wiki-link" data-link="kim_park">김좌진</span>에게 외곽 경비를 맡김(청산리 대첩 공명). 1930년 산시역에서 <span class="wiki-link" data-link="kim_park">박상실</span>이 회수 직후 북양군벌에 체포·처형당하며 군벌의 무지 속에 유실됨.
+              </li>
+              <li class="p-3.5 rounded-lg bg-animus-card border border-animus-border">
+                <strong class="text-animus-gold">1936–1949 서안 사건, 원폭의 오판, 그리고 타이베이 대이동:</strong> 동북군 창고를 따라 서안으로 흘러간 유물이 <span class="wiki-link" data-link="xian_taipei">1936년 서안 사건</span>과 국공내전 역전을 이끌었고, 1945년 일본 템플러의 허풍이 <span class="wiki-link" data-link="nuke_eagle">히로시마·나가사키 원폭</span>을 초래함. 1949년 <span class="wiki-link" data-link="sun_chiang">장제스</span>는 고궁박물원 수십만 점 국보 상자 속에 유물 파츠를 은닉해 타이베이로 반출함(중국이 TSMC 너머 대만에 집착하는 심층 원인).
+              </li>
+            </ul>
+          </section>
+        `,
+        codex: `서구 템플러들이 그토록 애지중지하는 '에덴의 사과'가 인간의 뇌 신경을 직접 해킹해서 복종시키는 일종의 무선 조종기라면, 동아시아의 천부삼인은 훨씬 더 고전적이고 하드웨어적인 공명 세트야. 세 파츠가 각각 연산(거울), 물리적 파괴 및 사기 증폭(검), 집단 심리 동기화 및 간섭 제어(방울·곡옥)를 담당하지. 1896년 치하포 사건을 계기로 한반도에서 확보된 뒤, 1903년 덕화은행 기만전술과 1919년 3·1 운동 양동작전을 거쳐 상하이에서 만주 김좌진의 성소로 옮겨졌고, 1930년 산시역에서 북양군벌 창고로 흘러 들어가 1936년 서안 사건과 1949년 타이베이 대이동으로 이어졌어. 이 쇳덩어리 세 개 때문에 지난 170년간 동아시아가 얼마나 피를 흘렸는지 보면, 이수 녀석들이 인류한테 남긴 유산이란 게 축복인지 저주인지 진지하게 따져 묻고 싶어진다고.`
+      },
+
+      peace_treatise: {
+        code: 'FILE-01B',
+        category: '01. 이수 유물 & 문헌',
+        title: '《동양평화론》 (On Peace in the East)',
+        subtitle: '20세기 형제단 신조의 운영체제(OS)를 재설계한 미완의 사상서 (1910)',
+        entries: [1, 16, 19, 21, 28],
+        content: `
+          <section class="space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
+              <div class="p-3 rounded-lg bg-animus-card border border-animus-border"><span class="text-animus-muted block">AUTHOR</span><span class="text-white font-bold">토마스 '중근' 안</span></div>
+              <div class="p-3 rounded-lg bg-animus-card border border-animus-border"><span class="text-animus-muted block">DATE</span><span class="text-white font-bold">1910.02 – 03</span></div>
+              <div class="p-3 rounded-lg bg-animus-card border border-animus-border"><span class="text-animus-muted block">STATUS</span><span class="text-animus-gold font-bold">미완 (서문·목차만 현존)</span></div>
+              <div class="p-3 rounded-lg bg-animus-card border border-animus-border"><span class="text-animus-muted block">IMPACT</span><span class="text-animus-cyan font-bold">조선의용군 재편 토대</span></div>
+            </div>
+
+            <h2 class="text-xl font-bold text-animus-cyan border-b border-animus-border pb-2 pt-2">1. 템플러주의의 지양(Aufheben)과 신조의 확장</h2>
+            <p class="text-slate-300 leading-relaxed">
+              1910년 뤼순 감옥에서 <span class="wiki-link" data-link="ahn_thomas">토마스 '중근' 안</span>은 자신이 하얼빈에서 사살한 일본 템플러 그랜드 마스터 이토 히로부미의 논리('동양의 질서와 연대')를 단순히 파괴하는 데 그치지 않았다. 그는 <strong>템플러주의의 핵심인 '제도적 질서와 연대'를 암살단의 '자유 의지와 민족 주권' 안으로 통째로 흡수·재설계</strong>했다. 각 국가가 완전한 독립(자유 의지)을 확보한 뒤 공동 은행·공동 군대·공동 화폐로 연대하는 구상은, 템플러 수뇌부가 본론 집필을 막기 위해 사형 집행일을 앞당겨 공식 파문 의식을 치르게 만들 만큼 위협적이었다.
+            </p>
+
+            <h2 class="text-xl font-bold text-animus-cyan border-b border-animus-border pb-2 pt-2">2. 실전적 계승과 시대적 한계</h2>
+            <p class="text-slate-300 leading-relaxed">
+              1938년 중일전쟁의 전면전 폭력 앞에서 개별 암살의 한계를 절감한 <span class="wiki-link" data-link="kim_yun">약산 김원봉과 의열단</span>은 이 미완의 원고에 기초해 점조직을 해체하고 <strong>'집단 의지(Collective Free Will)로 뭉친 무장 군대(조선의용대·조선의용군)'</strong>로 운용 방식을 전면 재편했다. 그러나 1945년 이후 냉전 대리전에서 이 무장 결사 네트워크가 소모·타락하고(28번), 1991년 이후 국경을 초월한 초국가적 기업(<span class="wiki-link" data-link="templars">앱스테르고</span>)이 등장하면서 '국가 단위에서의 자유' 패러다임은 새로운 전환점을 맞이하게 되었다.
+            </p>
+          </section>
+        `,
+        codex: `우리가 수백 년간 읊어온 "진실은 없으며, 모든 것은 허용된다"는 신조는 20세기 초 제국주의 열강이 대포와 철도로 아시아 전체를 집어삼키던 시절엔 심각한 딜레마에 빠졌어. 이 문제를 돌파한 게 바로 1910년 뤼순 감옥의 토마스 안이야. 자기가 방금 하얼빈에서 쏴 죽인 이토 히로부미가 떠들던 템플러식 '질서와 연대'를 무조건 부수는 대신, 템플러주의의 핵심인 '제도적 질서와 연대'를 암살단의 '자유 의지와 민족 주권' 안으로 통째로 흡수해 버린 거야. 템플러 수뇌부가 본론 집필을 막으려고 사형 집행일마저 앞당겨 공식 파문 의식까지 치르며 목을 매단 건, 총알보다 펜대를 더 무서워했다는 완벽한 증거지. 비록 20세기 후반 초국가적 기업(앱스테르고)의 등장으로 국가 주권 패러다임이 한계에 부딪혔지만, 1938년 의열단이 조선의용군으로 재편되는 등 20세기 내내 우리 신조의 운영체제(OS) 역할을 해낸 위험천만한 텍스트야.`
+      },
+
+      brotherhood: {
+        code: 'FILE-02A',
+        category: '02. 비밀 결사 & 세력',
+        title: '동아시아 형제단 & 냉전기의 타락',
+        subtitle: '제국익문사 · 임시정부 성소 · 의열단/조선의용군 · 중국/소련 지부 · 중동 타락',
+        entries: [2, 6, 7, 10, 13, 15, 18, 20, 21, 25, 26, 28, 30],
+        content: `
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+              <h3 class="text-base font-bold text-animus-cyan">제국익문사 (1902–1910, 한성)</h3>
+              <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">1896년 치하포 사건으로 형제단의 생존을 확인한 <span class="wiki-link" data-link="gojong">고종</span>이 형제단의 비밀 코칭을 받아 창설한 황실 직속 첩보 결사. 동아시아 최후의 공식 거점이었으며 1910년 해체 후 망명 요원들이 임시정부와 의열단의 모태가 되었다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+              <h3 class="text-base font-bold text-animus-cyan">대한민국 임시정부 비밀 성소 & 한국광복군 (1919–1945, 상하이–충칭–시안)</h3>
+              <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">1919년 반출된 유물을 상하이에서 인수한 직후 만주 성소(<span class="wiki-link" data-link="kim_park">김좌진</span> 경비)로 이관하고 대외적 위장을 맡았다. 1930년 유물 실종 후 소멸 위기에 처했으나 1932년 <span class="wiki-link" data-link="yun_lee">윤봉길의 홍커우 의거</span>로 <span class="wiki-link" data-link="sun_chiang">장제스</span>와 생명줄을 연결해 기사회생했다. 1945년 OSS와 <span class="wiki-link" data-link="nuke_eagle">독수리 작전</span>을 추진. (초대 대통령 이승만은 유물과 결사의 존재를 전혀 몰랐다.)</p>
+            </div>
+            <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+              <h3 class="text-base font-bold text-animus-cyan">의열단 → 조선의용대 · 조선의용군 (1919–1945)</h3>
+              <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">초기 개별 암살 타격대에서 1938년 <span class="wiki-link" data-link="peace_treatise">《동양평화론》</span>에 기초한 <strong>'집단 의지의 군대'</strong>로 재편. 이후 <span class="wiki-link" data-link="kim_yun">김원봉('유물 무관 비밀 전쟁')과 윤세주 계보('화북 유물 수복')</span>로 분화했다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+              <h3 class="text-base font-bold text-animus-cyan">중국 형제단 & 소련 고려공산당계 형제단</h3>
+              <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">중국 형제단은 <span class="wiki-link" data-link="sun_chiang">쑨원(추정 멘토)과 장제스</span>로 계승되어 한국 형제단과 항일 대동맹을 구축했다. 반면 소련 고려공산당계 분파는 1921년 <span class="wiki-link" data-link="svobodny">자유시 참변</span>의 오해를 일으켰고, 1930년 <span class="wiki-link" data-link="kim_park">박상실</span>을 보내 김좌진을 암살했으나 북양군벌에 유물을 빼앗겼다. 이후 스탈린 치하에서 소련 권력 자체가 템플러적 통제 체제로 변질되었다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-animus-crimson/10 border border-animus-crimson/40">
+              <div class="text-xs font-mono text-animus-crimson font-bold mb-1">COLD WAR CORRUPTION (1945–1991) // #28</div>
+              <h3 class="text-base font-bold text-white">냉전 대리전 소모와 중동·중앙아시아 지부의 타락</h3>
+              <p class="text-sm text-slate-200 mt-1.5 leading-relaxed">1945년 종전 후 미국(워싱턴)이 《동양평화론》 기반 무장 결사 네트워크를 스탈린 치하 템플러 소련을 견제하는 냉전 대리전에 마구잡이로 소모시키면서, 중동·중앙아시아 형제단 지부가 극단주의 무장 세력(<strong>무자헤딘 · 탈레반 · 알카에다</strong>)으로 타락·변질되었다. 이 도덕적·조직적 붕괴가 전 세계 형제단의 퇴락과 지부 간 단절을 불러왔고, 결국 1991년 소련 붕괴 후 템플러가 초국가적 기업(<span class="wiki-link" data-link="templars">앱스테르고</span>)으로 전환할 때 형제단은 초기 대응에 실패하고 말았다.</p>
+            </div>
+          </div>
+        `,
+        codex: `2차 대전이 끝난 뒤 우리 형제단이 왜 그렇게 급격히 쪼그라들었는지 궁금했지? 이유는 끔찍할 만큼 단순해. 종전 후 워싱턴 수뇌부가 토마스 안의 《동양평화론》에 기반한 무장 결사 네트워크를 스탈린 치하 템플러 소련을 견제하는 냉전 대리전에 마구잡이로 소모시켰거든. 그 진흙탕 속에서 중동과 중앙아시아 지부들이 본래의 신조를 잃고 무자헤딘, 탈레반, 알카에다라는 괴물로 타락해 버렸어. 이 처참한 도덕적·조직적 붕괴가 전 세계 형제단의 퇴락과 지부 간 단절을 불렀고, 결국 1991년 소련이 붕괴한 뒤 템플러들이 낡은 국가 이념을 벗어던지고 초국적 기업(앱스테르고 인더스트리)으로 진화할 때 우리는 손가락만 빨며 대응조차 못 했던 거야.`
+      },
+
+      non_affiliated: {
+        code: 'FILE-02B',
+        category: '02. 비밀 결사 & 세력',
+        title: '그림자의 모방자들: 비결사 의거자 & 살부계',
+        subtitle: '1908–1920년대 한반도에 퍼진 암살단 소문과 자발적 각성',
+        entries: [16, 24],
+        content: `
+          <section class="space-y-4">
+            <h2 class="text-xl font-bold text-animus-cyan border-b border-animus-border pb-2">1. 한반도에 퍼진 '비밀 암살단'의 소문</h2>
+            <p class="text-slate-300 leading-relaxed">
+              1896년 치하포의 혈투, 1909년 하얼빈의 총성, 1919년 의열단의 출현을 거치며 한반도와 해외 한인 사회에는 <strong>"이 땅의 어둠 속에 매국노와 침략자를 단죄하는 정체불명의 암살단이 실존한다"</strong>는 소문이 알음알음 퍼져나갔다. 형제단은 이들에게 지령을 내리거나 포섭한 적이 없었으나, 그 전설 자체가 민중의 자유 의지에 불을 붙였다.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+                <div class="text-xs font-mono text-animus-cyan mb-1">1908 // SAN FRANCISCO</div>
+                <h3 class="font-bold text-white mb-1.5">전명운 & 장인환</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">일본 템플러의 친일 외교고문 더럼 스티븐스를 저격한 두 청년. 공식 암살단원이 아니었으나 극동 비밀 결사의 소문에 감화되어 각자의 자유 의지로 방아쇠를 당겼다.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+                <div class="text-xs font-mono text-animus-cyan mb-1">1909.12 // MYEONGDONG</div>
+                <h3 class="font-bold text-white mb-1.5">이재명 (이완용 저격)</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">하얼빈 의거 직후 명동성당 앞에서 매국노 이완용을 단검으로 찔러 중상을 입힌 청년. 제국익문사나 형제단 소속이 아닌 순수 비결사 의거자였다.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-gold/40">
+                <div class="text-xs font-mono text-animus-gold mb-1">1920s // GYEONGSEONG</div>
+                <h3 class="font-bold text-white mb-1.5">살부계(殺父契) 사건</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">1920년대 암살단 소문이 극에 달하자, 친일 매국노 아버지를 아들이 직접 처단하고 독립군 자금을 대자는 극단적이고 기괴한 모방 결사까지 등장했다. 이들 역시 암살단이 아니었다.</p>
+              </div>
+            </div>
+          </section>
+        `,
+        codex: `비밀 결사를 운영하다 보면 꼭 생기는 골치 아픈 현상이 하나 있어. 우리가 아무리 조용히 움직이려고 애써도, 1896년 치하포에 1909년 하얼빈, 1919년 의열단까지 연달아 대형 사고를 치다 보니 세상에 헛소문이 퍼지는 거지. 1920년대 무렵 한반도 술집과 골목길엔 "어둠 속에서 매국노 목을 따고 다니는 비밀 암살단이 진짜로 있다"는 소문이 파다했어. 재밌는 건 아카이브 명부엔 코빼기도 안 비치는데 우리 스타일을 흉내 내서 사고를 친 '비결사 팬클럽'들이 줄줄이 등장한다는 거야. 1908년 스티븐스를 쏴버린 전명운과 장인환, 1909년 이완용 배에 칼을 꽂은 이재명—전부 우리 지령을 받은 요원이 아니었어. 심지어 1920년대엔 친일파 아버지를 아들이 직접 처단하자는 기괴한 모임인 '살부계(殺父契)'까지 터져 나왔지. 훈련 안 된 아마추어들이라 뒷수습은 거칠었지만, 우리가 일일이 시키지 않아도 사람들이 스스로 자유를 위해 칼을 들었다는 점에서 우리 신조가 가장 잘 작동한 순간일지도 몰라.`
+      },
+
+      templars: {
+        code: 'FILE-02C',
+        category: '02. 비밀 결사 & 세력',
+        title: '템플 기사단 연합 · 연합국 · GCHQ · 앱스테르고',
+        subtitle: '대영제국 흑막에서 일본 행동대, 그리고 초국가적 기업 체제까지',
+        entries: [4, 14, 22, 23, 25, 26, 28],
+        content: `
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+              <h3 class="text-base font-bold text-animus-gold">대영제국 템플러 (British Rite), 윈스턴 처칠 및 GCHQ</h3>
+              <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">태평천국 진압 과정에서 <span class="wiki-link-gold" data-link="regalia">천부삼인</span>의 존재를 포착한 뒤, 광활한 동아시아 내륙 수색을 위해 일본 제국을 대리인으로 육성한 흑막. 1945년 종전 후 일본을 점령한 영국 정보기관 <strong>GCHQ</strong>는 "유물은 일본의 헛소리였다"고 결론 내렸고, 1916년 리디아 프라이 공조로 진실을 알던 <span class="wiki-link" data-link="mao_churchill">윈스턴 처칠</span>은 대영제국 식민지 유지를 위해 끝까지 침묵했다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+              <h3 class="text-base font-bold text-animus-crimson">일본 템플 기사단 (Japanese Rite) & 만주국·관동군</h3>
+              <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">유물 회수를 위해 <span class="wiki-link" data-link="manchukuo_scorched">남한대토벌(1909)·간도참변(1920)·만주국 수립과 관동군 배치(1932)·상하이 전투 총력전(1937)·남경대학살(1937)</span>을 자행했으나 끝내 빈손이었다. 패전 직전 동맹국 독일에 유물 보유 허풍을 쳤다가 <span class="wiki-link" data-link="nuke_eagle">히로시마·나가사키 원폭 투하</span>라는 자충수를 불러왔다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+              <h3 class="text-base font-bold text-white">서구 연합국 수뇌부 및 미국 OSS (1945)</h3>
+              <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">1945년 5월 베를린 함락 후 나치 아카이브를 통해 비밀 전쟁과 이수 유물의 위력을 인지했다. 일본의 허풍에 속아 원폭 투하를 결정했고, 광복군과의 <span class="wiki-link" data-link="nuke_eagle">독수리 작전</span>(시안 유물 탐색·본토 암살 구상) 기밀은 GCHQ 보고 직후 전면 파기했다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-animus-card border border-animus-cyan/40">
+              <h3 class="text-base font-bold text-animus-cyan">앱스테르고 인더스트리 (Abstergo Industries, 1991–현대)</h3>
+              <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">1991년 소련 붕괴 후 템플러가 국가 이념 체제를 벗어던지고 국경을 초월한 <strong>초국가적 기업</strong>으로 진화한 현대 체제. 중동 지부 타락으로 퇴락한 형제단은 초기 대응에 실패했으나, 현대 형제단은 애니머스로 조상의 기억을 되살려 다시 맞서고 있다.</p>
+            </div>
+          </div>
+        `,
+        codex: `템플러 녀석들이 진짜 무서운 건 총칼이 아니라 변신 능력이야. 19세기엔 대영제국과 일본 제국이라는 제국주의 갑옷을 입었고, 냉전기엔 스탈린의 소련 같은 이념 국가로 갈아탔다가, 1991년 소련이 무너지자마자 눈 깜짝할 사이에 '앱스테르고'라는 초국가적 기업 양복으로 갈아입었거든. 우리가 중동 진흙탕에서 허우적거릴 때 놈들은 이미 전 세계 자본과 데이터망을 통째로 접수해 버린 거지.`
+      },
+
+      gojong: {
+        code: 'FILE-03A',
+        category: '03. 인물 아카이브',
+        title: '고종 (이희 / 대한제국 광무황제)',
+        subtitle: '1852 – 1919 // 비결사 (형제단 조력자) // 여덟 시간의 망설임을 이겨낸 겁쟁이 왕',
+        entries: [2, 8, 9, 11, 13, 17],
+        content: `
+          <section class="space-y-4">
+            <h2 class="text-xl font-bold text-animus-cyan border-b border-animus-border pb-2">1. 직관과 코칭의 결합, 그리고 떨리는 어새</h2>
+            <p class="text-slate-300 leading-relaxed">
+              본질적으로 아둔하고 유약한 군주였으나, 자신의 한계를 자각하면서도 모자라는 용기와 두뇌를 최대한 짜내어 주권을 지키기 위해 형제단의 신조에 기여하려 분투한 인물이다.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-300 list-disc pl-5">
+              <li><strong>순수한 직관 (1896):</strong> 치하포에서 쓰치다 조스케를 처단하고 자수한 청년 <span class="wiki-link" data-link="kim_koo">김창수(김구)</span>의 사형을 정지시킨 결단은 온전히 고종 본인의 머리에서 나온 직관이었다.</li>
+              <li><strong>형제단의 비밀 코칭 (1902–1919):</strong> <span class="wiki-link" data-link="brotherhood">제국익문사 창설(1902)</span>, 상하이 덕화은행 빈 금고 기만전술(1903), 1909년 호남 의병 및 1919년 3·1 운동 양동작전 같은 고도의 첩보 책략은 형제단 코치들의 설계였다. 그럼에도 최종 승인의 무게를 짊어진 것은 고종 본인이었으며, 그는 밀서 앞에서 <strong>손과 다리를 덜덜 떨며 눈물을 흘리면서도 고개를 끄덕여 어새를 찍었다.</strong></li>
+            </ul>
+
+            <h2 class="text-xl font-bold text-animus-gold border-b border-animus-border pb-2 pt-2">2. 함녕전의 8시간과 마지막 책략 (1919년 1월 21일)</h2>
+            <p class="text-slate-300 leading-relaxed">
+              유물을 대륙으로 반출할 최후의 양동작전(3·1 운동)을 촉발하기 위해, 고종은 안락사를 도와주겠다는 형제단원의 제안을 거절하고 <em>"마지막 용기는 스스로 내고 싶다"</em>고 말했다. 그는 <strong>형제단원이 지켜보는 앞에서 꼬박 8시간 동안이나 망설이고 또 두려워하다가, 결국 일제가 타 준 독 든 커피 대신 스스로 준비된 독배를 마시고 자살</strong>함으로써 전 민족적 봉기의 기폭제가 되었다.
+            </p>
+          </section>
+        `,
+        codex: `역사 교과서는 그를 우유부단하고 무능한 망국의 군주로 기록하고, 뭐… 솔직히 말해서 완전히 틀린 말은 아니야. 제국주의 열강이라는 거대한 포식자들 앞에서 그는 늘 겁에 질려 있었고, 전략적 천재성과는 거리가 멀었지. 1902년 제국익문사를 세우고, 1903년 상하이 덕화은행에 비자금을 숨겨서 일본 템플러의 눈을 돌린 기만전술? 다 우리 쪽 비밀 코치들이 머리를 짜내서 쥐여준 대본이었어. 하지만 데이터베이스를 끝까지 읽어보면 비웃음이 쏙 들어갈 걸. 1896년 치하포에서 일본 템플러를 썰어버린 청년 김창수를 살려준 건 순전히 그 양반 머릿속에서 나온 직관이었거든. 게다가 1909년 호남 의병 양동작전 밀서에 도장을 찍을 땐, 자기 백성들이 피 흘릴 걸 알면서도 손과 다리를 덜덜 떨며 눈물을 쏟은 채 어새를 눌렀어. 결정타는 1919년 1월 21일 밤이지. 3·1 운동이라는 마지막 판을 깔기 위해, 안락사를 도와주겠다는 우리 요원의 제안마저 거절하고 8시간 동안이나 죽음의 공포에 떨며 망설이다가, 결국 일본 놈들이 타 준 독 든 커피 대신 스스로 준비된 독잔을 들이켰어. 슈퍼히어로 암살단원보다 훨씬 인간적이고, 그래서 더 끔찍하게 용감했던 겁쟁이 왕이었지.`
+      },
+
+      ahn_thomas: {
+        code: 'FILE-03B',
+        category: '03. 인물 아카이브',
+        title: '토마스 \'중근\' 안 (안중근)',
+        subtitle: '1879 – 1910 // 제국익문사 마스터 어쌔신 // 최초의 템플러 가문 출신 전향자',
+        entries: [1, 19, 21],
+        content: `
+          <section class="space-y-4">
+            <p class="text-slate-300 leading-relaxed">
+              황해도 청계동의 템플러 성향 명문가(부친 안태훈) 장남으로 태어났으나, 1895년 은신 중이던 형제단원 <span class="wiki-link" data-link="kim_koo">김구</span>와의 만남을 계기로 동생 안정근·안공근 등 가문 전체와 함께 형제단으로 전향하며 <strong>'전향자(Converts)' 인력풀</strong>의 효시가 되었다.
+            </p>
+            <p class="text-slate-300 leading-relaxed">
+              1909년 10월 26일 호남 의병 양동작전의 엄호 속에 만주 하얼빈역에서 암살검 대신 브라우닝 FN M1900 권총으로 일본 템플러 그랜드 마스터 <strong>이토 히로부미</strong>를 저격함으로써 <span class="wiki-link" data-link="harbin">20세기 비밀 전쟁의 4대 전환점</span>을 열었다. 이후 뤼순 감옥에서 템플러주의를 지양한 대안 철학 <span class="wiki-link" data-link="peace_treatise">《동양평화론》</span>을 집필하다 1910년 3월 26일 <strong>'템플러 가문을 배신한 변절자 대표' 자격으로 공식 파문(Excommunication) 의식으로서 처형</strong>당했다.
+            </p>
+          </section>
+        `,
+        codex: `황해도 청계동의 뼈대 있는 템플러 성향 가문에서 태어나 사냥총이나 쏘며 귀족 도련님으로 살 뻔했던 남자야. 1895년 은신 중이던 김구를 만나지 않았다면 말이지. 그 만남 이후 토마스는 가문의 노선을 통째로 뒤집고 형제단에 합류했고, 훗날 우리가 템플러 내부의 변절자들을 핵심 전력으로 포섭하는 '전향자 인력풀'의 1호 케이스가 되었어. 1909년 10월 26일 하얼빈역에서 그가 일본 템플러 그랜드 마스터 이토 히로부미를 암살검 대신 브라우닝 FN M1900 권총으로 쏴버린 건 비밀 전쟁의 역사를 통째로 바꿨어. 무엇보다 소름 돋는 건 뤼순 감옥에서 쓴 《동양평화론》이야. 이토가 떠들던 템플러식 '질서와 연대'를 부수지 않고, 오히려 암살단의 '자유 의지' 안으로 흡수해 버렸거든. 훗날 의열단이 개별 암살 방식을 접고 '집단 의지의 군대(조선의용군)'를 창설한 것도 다 이 미완의 원고에서 나온 발상이야. 템플러 수뇌부가 기겁을 하고 '가문 변절자 대표' 자격으로 공식 파문 의식까지 치르며 처형한 것도 무리는 아니지.`
+      },
+
+      kim_koo: {
+        code: 'FILE-03C',
+        category: '03. 인물 아카이브',
+        title: '백범 김구 / 암호명 \'김두성\' (김창수)',
+        subtitle: '1876 – 1949 // 동아시아 형제단 대멘토 (Grand Mentor) // 외로운 늑대',
+        entries: [7, 10, 11, 13, 25, 26],
+        content: `
+          <section class="space-y-4">
+            <p class="text-slate-300 leading-relaxed">
+              동학농민운동 이전부터 이미 형제단원이었으나, 평생 특정 지부에 속하지 않고 홀로 움직이는 <strong>'외로운 늑대(Lone Wolf)'</strong>로 살았다. 그러나 실상은 구한말부터 연해주·만주·한반도의 비밀 결사를 조율해 온 전설적 수령 <strong>'김두성'</strong> 그 자체였다.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-300 list-disc pl-5">
+              <li><strong>1896년 치하포 사건:</strong> 왕실의 유물 단서를 훔쳐 귀환하던 일본 템플러 쓰치다 조스케를 암살·회수하고 연막을 위해 자수, <span class="wiki-link" data-link="gojong">고종</span>의 직관으로 구명되며 형제단-황실 연대의 물꼬를 텄다.</li>
+              <li><strong>1919–1932년 성소 수호와 임정 구원:</strong> 1919년 반출된 유물을 안전한 만주 성소(<span class="wiki-link" data-link="kim_park">김좌진</span> 경비)로 이관했으나, 1930년 유물 실종으로 임정이 소멸 위기에 처하자 한인애국단을 결성해 <span class="wiki-link" data-link="yun_lee">이봉창·윤봉길</span>의 작전을 성공시키며 <span class="wiki-link" data-link="sun_chiang">장제스</span>와의 생명줄을 이었다.</li>
+              <li><strong>1942년 대통합과 1945년 독수리 작전:</strong> 1942년 충칭에서 <span class="wiki-link" data-link="kim_yun">김원봉</span>에게 자신이 '김두성'임을 밝혀 광복군 대통합을 이루었고, 1945년에는 미국 OSS와 시안 유물 탐색 및 광복군 감응 능력자 일본 본토 암살 구상(<span class="wiki-link" data-link="nuke_eagle">독수리 작전</span>)을 추진했다.</li>
+            </ul>
+          </section>
+        `,
+        codex: `이 남자에 대한 가장 큰 착각은 그가 은퇴한 늙은 정치가였다는 거야. 1919년 상하이 임시정부가 세워진 뒤에도 그는 평생 특정 지부 명부에 이름을 올리지 않고 홀로 움직이는 '외로운 늑대' 행세를 했어. 하지만 아카이브의 암호 해독 결과는 완전히 딴판이야. 구한말부터 연해주와 만주, 한반도의 점조직들을 그림자 속에서 조율하던 전설적인 수령 '김두성'—그게 바로 이 양반 본인이었거든. 1896년 치하포에서 일본 템플러 요원을 처단하고 자수해 고종에게 우리의 존재를 각인시킨 것도, 1919년 반출된 유물을 만주 비밀 성소로 옮긴 것도, 1930년 김좌진 피격 이후 소멸 위기에 처한 임정을 살리기 위해 이봉창과 윤봉길을 투입한 것도, 1945년 OSS와 손잡고 시안 유물 탐색과 본토 암살 구상('독수리 작전')을 밀어붙인 것도 전부 한 사람의 설계였어. 1942년 충칭에서 의열단장 김원봉이 턱이 빠질 듯 놀라며 임시정부로 귀환한 이유도 드디어 그 늙은 늑대가 '김두성'의 가면을 벗었기 때문이고. 이승만 초대 대통령은 평생 자기 옆에 앉아 있던 이 고집불통 노인이 무슨 유물을 지키고 있었는지 꿈에도 몰랐으니, 역사의 코미디가 따로 없지.`
+      },
+
+      kim_yun: {
+        code: 'FILE-03D',
+        category: '03. 인물 아카이브',
+        title: '김원봉 & 윤세주 (조선의용대 노선 분화)',
+        subtitle: '집단 의지의 군대 창설(1938)과 \'비밀 전쟁 본질 vs 유물 수복\'의 갈림길',
+        entries: [6, 7, 21, 30],
+        content: `
+          <section class="space-y-4">
+            <h2 class="text-xl font-bold text-animus-cyan border-b border-animus-border pb-2">1. 약산 김원봉 (1898–1958) — 의열단장 겸 조선의용대 총대장</h2>
+            <p class="text-slate-300 leading-relaxed">
+              1919년 의열단을 창단해 개별 암살·폭파 작전을 지휘했으나, 1937년 중일전쟁 이후 개별 암살의 한계를 직시하고 <span class="wiki-link" data-link="peace_treatise">《동양평화론》</span>에 기초해 조직을 <strong>'집단 의지로 싸우는 군대(조선의용대·조선의용군)'</strong>로 전면 재편했다(21번). 1942년 김구가 대멘토 '김두성'임을 확인하고 충칭 한국광복군과 대통합을 이루었다.
+            </p>
+
+            <h2 class="text-xl font-bold text-animus-gold border-b border-animus-border pb-2 pt-2">2. 윤세주 (1901–1942)와 조선의용대 분화의 진짜 이유 (#30)</h2>
+            <p class="text-slate-300 leading-relaxed">
+              표면 역사에서는 조선의용대의 분화를 아나키스트와 코뮤니스트의 이념 갈등으로 설명하지만, 비밀 전쟁의 실질적 배경은 달랐다.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-cyan/35">
+                <div class="text-xs font-mono text-animus-cyan font-bold mb-1">KIM WON-BONG LINE // 충칭 본대</div>
+                <h3 class="font-bold text-white mb-1">유물 유무와 무관한 비밀 전쟁 수행</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">김원봉은 사라진 천부삼인에 집착하기보다, 유물이 있든 없든 형제단의 신조와 집단 의지 군대로 일제 템플러와의 비밀 전쟁 자체를 끝까지 끌고 가야 한다고 판단했다.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-gold/35">
+                <div class="text-xs font-mono text-animus-gold font-bold mb-1">YUN SE-JU LINE // 화북 조선의용군</div>
+                <h3 class="font-bold text-white mb-1">화북에서 유물 수복에 집중</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">윤세주를 따르는 계보 단원들은 북양군벌 이동 경로와 1936년 서안 사건의 여파에 주목하며 화북 전선에서 사라진 유물을 수복하는 데 집중했다. 이 과정에서 팔로군과 연대하며 <span class="wiki-link" data-link="mao_churchill">마오쩌둥</span>에게 유물 정보가 흘러 들어가게 되었다.</p>
+              </div>
+            </div>
+          </section>
+        `,
+        codex: `조선의용대가 두 갈래로 갈라진 걸 두고 흔히 아나키스트랑 코뮤니스트의 이념 갈등 때문이라고들 하지만, 비밀 전쟁 쪽 속내는 따로 있었어. 김원봉은 유물이 있든 없든 상관없이 비밀 전쟁 자체를 끌고 가야 한다고 본 반면, 윤세주를 따르는 일파 단원들은 화북에서 유물을 수복하는 데 집중하려 했거든. 문제는 화북에서 움직이던 조선의용군과 윤세주 계보 단원들이 마오쩌둥의 팔로군과 연대하면서 유물 이야기가 돌고 돌아 마오쩌둥 귀에까지 들어갔다는 거야. 철저한 유물론자였던 마오쩌둥 눈에는 그게 괴력난신의 뜬구름 전쟁 얘기로 보였겠지. 겉으론 시큰둥하게 일축하고 관심 없는 척 굴었겠지만, 속으로는 '혹시라도 진짜면 어쩌지?' 하는 마음을 품었을 거야. 그 작은 불씨가 훗날 대륙의 판도와 차기 트릴로지의 미스터리로 자라나게 된 거지.`
+      },
+
+      yun_lee: {
+        code: 'FILE-03E',
+        category: '03. 인물 아카이브',
+        title: '윤봉길 & 이봉창 (한인애국단의 두 칼날)',
+        subtitle: '임시정부를 구원한 홍커우의 불꽃 & 전향자 계보의 사쿠라다몬 역잠입',
+        entries: [10, 12, 19, 25],
+        content: `
+          <div class="space-y-5">
+            <div class="p-5 rounded-xl bg-animus-card border border-animus-cyan/35">
+              <div class="text-xs font-mono text-animus-cyan mb-1">YUN BONG-GIL (1908–1932) // 임시정부의 구원자</div>
+              <h3 class="text-lg font-bold text-white mb-2">매헌 윤봉길 — 1932년 4월 29일 홍커우 의거</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                1930년 <span class="wiki-link" data-link="kim_park">김좌진</span> 암살과 유물 실종 이후 보호할 유물과 자금줄을 모두 잃고 비밀 전쟁에서 소멸할 위기에 처했던 대한민국 임시정부를 구원한 결정적 요원. 상하이 훙커우 공원에서 일본 템플러 고위 수뇌부를 폭살함으로써 <span class="wiki-link" data-link="sun_chiang">장제스(중국 형제단)</span>와의 전면적인 항일 대동맹을 성사시켜 임시정부의 생명선을 이어주었다(25번).
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-animus-card border border-animus-gold/35">
+              <div class="text-xs font-mono text-animus-gold mb-1">LEE BONG-CHANG (1901–1932) // 전향자(Converts) 계보</div>
+              <h3 class="text-lg font-bold text-white mb-2">이봉창 / 기노시타 쇼조 — 1932년 1월 8일 사쿠라다몬 작전</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                식민지 조선에서 신분 상승을 위해 일본 템플러 간부의 양자('기노시타 쇼조')가 되어 정식 템플러 단원으로 입단했으나, 내부의 철저한 민족차별 앞에 회의를 품었다. 1931년 상하이에서 같은 템플러 가문 전향자 출신인 형제단원 <strong>안공근</strong>(토마스 안의 동생)에게 포섭되어 전향(19-D번). 일본 템플러가 그의 전향을 눈치채지 못한 맹점을 역이용해 도쿄 사쿠라다몬 검문소를 무사 통과하여 제국의 정점을 향해 수류탄을 투척했다.
+              </p>
+            </div>
+          </div>
+        `,
+        codex: `이봉창은 이력서만 보면 우리 쪽 역사상 가장 기막힌 스카우트 성공 사례야. 일본 템플러 중견 간부의 양자('기노시타 쇼조')로 들어가 정식 단원 배지까지 달았거든. 템플러의 보안 프로토콜과 암호를 줄줄 꿰고 있는 현직 단원이 안공근의 포섭으로 우리 편으로 돌아섰으니, 1932년 1월 도쿄 사쿠라다몬 검문소를 자기 집 안방처럼 통과했을 때 템플러 수뇌부가 겪었을 공황 상태를 상상해 보라고. 그리고 그 석 달 뒤, 윤봉길이 훙커우 공원에서 일본 템플러 수뇌부를 날려버리며 장제스의 중국 형제단과 생명줄을 잇지 못했다면? 표면 역사의 이름표는 남았을지 몰라도 비밀 전쟁에서의 대한민국 임시정부는 1930년대 초에 진작 소멸했을 거야.`
+      },
+
+      sun_chiang: {
+        code: 'FILE-03F',
+        category: '03. 인물 아카이브',
+        title: '쑨원 & 장제스 (중국 형제단의 계보)',
+        subtitle: '물증 없는 추정 멘토의 자금성 위장막(1911) & 타이베이 국보 대이동(1949)',
+        entries: [10, 20, 25, 26, 27, 29],
+        content: `
+          <div class="space-y-5">
+            <div class="p-5 rounded-xl bg-animus-card border border-animus-border">
+              <div class="text-xs font-mono text-animus-muted mb-1">SUN YAT-SEN (1866–1925) // 미확인 추정 멘토 (#20, #29)</div>
+              <h3 class="text-lg font-bold text-white mb-2">쑨원 (손문) — 증거를 남기지 않은 설계자</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-2">
+                1864년 태평천국 이후 궤멸된 중국 형제단을 비밀 결사로 재건하고 후계자 장제스를 길러낸 암살단원으로 강력히 추정되나, 템플러 감시망을 피하기 위해 철저히 흔적을 지워 <strong>확실한 공식 물증은 부재</strong>하다(20번).
+              </p>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                특히 1911년 신해혁명 직후 그가 자금성을 대중에게 공개된 박물관(<strong>고궁박물원</strong>)으로 전환한 이유는, 혁명의 과실을 가로챌 북양군벌(<strong>위안스카이</strong>)이 자금성 심층부 성소의 잔여 단서를 파헤치지 못하도록 사회적 위장막을 씌운 선제 조치로 추정된다. 위안스카이는 이를 전혀 눈치채지 못했다(29번).
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-animus-card border border-animus-gold/35">
+              <div class="text-xs font-mono text-animus-gold mb-1">CHIANG KAI-SHEK (1887–1975) // 중국 형제단 전략가 (#10, #25, #26, #27)</div>
+              <h3 class="text-lg font-bold text-white mb-2">장제스 (장개석) — 동맹의 방패와 타이베이의 상자들</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                1924년 황포군관학교를 통해 의열단에 근대 전술을 전수하고, 1932년 <span class="wiki-link" data-link="yun_lee">윤봉길 의거</span> 직후 소멸 위기였던 <span class="wiki-link" data-link="kim_koo">김구('김두성')</span>의 임시정부와 항일 대동맹을 맺었다. 1943년 카이로 회담에서 한국 독립을 관철시켰으나, 1945년 <span class="wiki-link" data-link="mao_churchill">처칠의 침묵</span>으로 한국이 승전국 명단에서 탈락하자 깊이 한탄했다(26번). 1949년 국공내전에서 패퇴해 대만으로 철수할 때, 스승이 위장막을 씌워두었던 <strong>고궁박물원 수십만 점 국보 상자 속에 천부삼인 파츠를 위장 은닉해 타이베이로 반출</strong>했다(27번).
+              </p>
+            </div>
+          </div>
+        `,
+        codex: `쑨원은 내가 제일 싫어하는 유형의 파일이야. 심증은 100%인데 물증이 0%거든. 1911년 신해혁명 직후 그가 자금성을 대중에게 공개된 박물관(고궁박물원)으로 만들어 버린 것도 소름 돋아. 북양군벌 위안스카이가 자금성 지하 성소의 잔여 단서를 파헤치지 못하도록 사회적 위장막을 씌운 선제 조치로 추정되거든. 물론 기록은 없지만, 38년 뒤 제자 장제스가 그 박물관 상자들을 통째로 군함에 싣고 타이베이로 튀었으니 앞뒤가 딱 맞아떨어지지. 앱스테르고 서버를 다 뒤져봐도 쑨원의 입단 서약서는 코빼기도 안 나오니, 진정한 마스터 어쌔신이란 이름조차 남기지 않는 법인가 봐. 성가신 양반 같으니.`
+      },
+
+      kim_park: {
+        code: 'FILE-03G',
+        category: '03. 인물 아카이브',
+        title: '김좌진 & 박상실 (청산리의 기적과 산시역의 비극)',
+        subtitle: '유물의 이름을 몰랐던 영웅(1920) & 임무 완수율 100%, 결과물 0%의 암살자(1930)',
+        entries: [5, 18, 25],
+        content: `
+          <div class="space-y-5">
+            <div class="p-5 rounded-xl bg-animus-card border border-animus-border">
+              <div class="text-xs font-mono text-animus-cyan mb-1">KIM CHWA-CHIN (1889–1930) // 비결사 영웅</div>
+              <h3 class="text-lg font-bold text-white mb-2">백야 김좌진 — 만주 성소의 외곽 경비자</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                암살단원도 템플러도 아닌 순수한 독립군 사령관. 1919년 한반도에서 반출된 유물을 상하이 임시정부가 안전한 만주 비밀 성소로 이관하면서 그에게 외곽 경비를 맡겼고(25번), 유물이 그의 불굴의 의지와 무의식적으로 공명하면서 <strong>1920년 청산리 대첩</strong>의 기적을 일으켰다. 그러나 1930년 1월 24일 산시역에서 박상실의 총탄에 비극적 최후를 맞이했다.
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-animus-card border border-animus-border">
+              <div class="text-xs font-mono text-animus-muted mb-1">PARK SANG-SIL (?–1930) // 소련 고려공산당계 형제단</div>
+              <h3 class="text-lg font-bold text-white mb-2">박상실 — 북양군벌의 무지 속에 흩어진 회수 작전</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                1921년 <span class="wiki-link" data-link="svobodny">자유시 참변</span> 당시 놓친 유물을 회수하라는 소련 고려공산당계 형제단의 지령을 받고, 1930년 산시역에서 김좌진을 암살하고 천부삼인을 회수하는 데 성공했다. 그러나 소련 국경을 넘기 직전 중동철도를 지키던 <strong>중국 북양군벌(동북군)</strong>에 체포되어 비밀을 지킨 채 처형당했고, 이수 유물의 가치를 알 턱이 없던 군벌의 무지 속에서 유물은 전리품 창고로 흩어지며 유실되었다(18번).
+              </p>
+            </div>
+          </div>
+        `,
+        codex: `박상실은 임무 완수율 100%, 결과물 0%라는 어처구니없는 성적표를 남긴 요원이야. 1930년 1월 산시역에서 김좌진을 저격하고 품속에서 천부삼인 조각까지 완벽하게 회수했거든. 그런데 국경을 넘기 직전 북양군벌 수비대에게 덜미를 잡혀버렸어. 박상실은 처형당할 때까지 입을 다물어 비밀을 지켰지만, 정작 유물을 압수한 군벌 병사들은 이수 문명이고 나발이고 아무것도 모르는 문외한들이었지. 결국 그 위대한 고대 유물은 군벌 창고의 녹슨 고철 더미 속에 처박혔다가 장쉐량의 동북군을 따라 서안(시안)으로 굴러들어가 1936년 서안 사건의 불씨가 되고 말았어. 피비린내 나는 암살의 대가가 고작 무지한 군벌의 창고행이라니… 우리가 목숨 걸고 싸우는 비밀 전쟁이 가끔은 얼마나 허무한지 보여주는 완벽한 블랙 코미디야.`
+      },
+
+      mao_churchill: {
+        code: 'FILE-03H',
+        category: '03. 인물 아카이브',
+        title: '마오쩌둥 & 윈스턴 처칠',
+        subtitle: '유물론자의 \'혹시 하는 마음\'(#30) & 진실을 알면서도 침묵한 제국의 수호자(#26)',
+        entries: [26, 27, 30],
+        content: `
+          <div class="space-y-5">
+            <div class="p-5 rounded-xl bg-animus-card border border-animus-gold/35">
+              <div class="text-xs font-mono text-animus-gold mb-1">MAO ZEDONG (1893–1976) // 중국 공산당 (#27, #30)</div>
+              <h3 class="text-lg font-bold text-white mb-2">마오쩌둥 — 괴력난신(怪力亂神)의 일축과 '혹시 하는 마음'</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                화북 <span class="wiki-link" data-link="kim_yun">조선의용군(윤세주 계보)</span>과 팔로군의 연대 과정에서 천부삼인과 비밀 전쟁에 관한 정보를 접했다. 철저한 유물론자였던 그는 이를 <strong>"괴력난신들의 뜬구름 전쟁 얘기"</strong>라며 일축하고 겉으로는 전혀 관심 없는 척했으나, 내심 <strong>"혹시라도 정말 그런 힘이 있다면?"</strong>이라는 작은 여지를 품게 되었다(30번). 앞서 1936년 <span class="wiki-link" data-link="xian_taipei">서안 사건</span>에서 동북군 창고의 유물이 그의 기사회생과 제2차 국공합작, 1949년 국공내전 역전으로 이어지는 아이러니한 복선이 되었다.
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-animus-card border border-animus-crimson/40">
+              <div class="text-xs font-mono text-animus-crimson mb-1">WINSTON CHURCHILL (1874–1965) // 영국 총리 (#26)</div>
+              <h3 class="text-lg font-bold text-white mb-2">윈스턴 처칠 — 1916년의 기억과 1945년의 비정한 침묵</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                《어쌔신 크리드: 신디케이트》 정사 기록대로 <strong>1916년 런던에서 영국 암살단원 리디아 프라이와 직접 공조</strong>하며 암살단과 이수 유물의 실존을 목격한 인물이다. 그러나 1945년 종전 협상 당시, GCHQ 보고 이후 미국이 <span class="wiki-link" data-link="nuke_eagle">독수리 작전</span> 기밀을 파기하자 대영제국의 식민지 지배 질서를 유지하기 위해 <strong>비밀 전쟁과 한국 광복군의 역할에 대해 끝까지 침묵</strong>을 택했다. 그 결과 한국은 승전국 명단에서 탈락했고 <span class="wiki-link" data-link="sun_chiang">장제스</span>는 깊이 한탄했다(26번).
+              </p>
+            </div>
+          </div>
+        `,
+        codex: `내 조국 영국의 위대한 전시 총리님이라서 차마 욕하기가 좀 껄끄럽긴 한데… 아카이브 기록은 거짓말을 안 하거든. 《신디케이트》 기록을 기억해 봐. 1916년 1차 대전 당시 런던에서 영국 암살단원 리디아 프라이와 직접 손잡고 템플러 스파이들을 때려잡으면서, 처칠은 암살단과 이수 유물이 실존한다는 사실을 두 눈으로 똑똑히 목격했어. 그런데 1945년 종전 협상 테이블에 앉은 이 영감님이 어떻게 굴었는지 알아? GCHQ가 "일본엔 유물이 없었다"고 보고하자 미국이 광복군의 독수리 작전 기밀을 싹 다 파기해 버렸거든. 그때 처칠이 한마디만 보탰어도 연합국이 비밀 전쟁의 맥락과 한국 광복군의 기여를 인정했을 텐데, 대영제국의 식민지 지배 질서가 흔들리는 꼴은 도저히 못 보겠다는 이유로 끝까지 모르는 척 입을 다물어 버렸어. 제국의 이익 앞에서는 어제의 동지도 가차 없이 지워버리는 냉혹한 현실주의자—그게 바로 처칠의 진짜 민낯이야.`
+      },
+
+      manchukuo_scorched: {
+        code: 'FILE-04A',
+        category: '04. 주요 사건 & 작전',
+        title: '만주국·관동군, 1937년 상하이 전투 & 잿더미 수색',
+        subtitle: '없는 유물을 찾아 대륙을 불태운 일본 템플 기사단의 30년 광기 (1909–1937)',
+        entries: [14, 22, 25],
+        content: `
+          <section class="space-y-4">
+            <p class="text-slate-300 leading-relaxed">
+              일본 템플 기사단의 20세기 군사 작전 동선을 아카이브 기밀 전문과 대조하면, 모든 학살과 침공 이면에 <strong>잃어버린 <span class="wiki-link-gold" data-link="regalia">천부삼인</span>을 찾기 위한 저인망식 초토화 수색</strong>이라는 섬뜩한 패턴이 드러난다.
+            </p>
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+                <span class="text-xs font-mono text-animus-crimson font-bold">1909.09–10 // 남한대토벌작전</span>
+                <p class="text-sm text-slate-300 mt-1">1903년 상하이 덕화은행 빈 금고 미끼에 속았던 일본 템플러가 유물이 호남에 있다는 첩보를 듣고 정규군 2개 사단을 풀어 바둑판처럼 포위 수색했으나, 호남 의병 양동작전에 발이 묶여 실패.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-border">
+                <span class="text-xs font-mono text-animus-crimson font-bold">1920.10–12 // 간도참변</span>
+                <p class="text-sm text-slate-300 mt-1">청산리 대첩에서 김좌진 수중의 유물이 공명하자 간도 한인 촌락의 우물과 토굴까지 파헤치며 민간인을 학살했으나 빈손으로 철수.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-gold/40">
+                <span class="text-xs font-mono text-animus-gold font-bold">1931–1932 // 만주사변 · 만주국 수립 · 관동군 주력 배치 (#22)</span>
+                <p class="text-sm text-slate-300 mt-1">1930년 산시역에서 유물이 북양군벌에 압수됐다는 첩보까지만 입수한 일본 템플러가, 북양군벌을 몰아내고 만주 전역을 영구 수색할 거대한 봉쇄 기지로 <strong>괴뢰국 만주국</strong>을 세우고 정예 주력부대 <strong>관동군</strong>을 집중 배치함.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-animus-card border border-animus-crimson/50">
+                <span class="text-xs font-mono text-animus-crimson font-bold">1937.08–12 // 상하이 전투 총력전(#25) & 남경대학살(#14)</span>
+                <p class="text-sm text-slate-300 mt-1">만주 수색이 허탕으로 끝나자 일본 템플러는 <strong>"만주의 김좌진 건과 별개로, 상하이 대한민국 임시정부가 유물을 보호하고 있다"</strong>고 오판해 1937년 상하이 전투에 수십만 대군을 쏟아부었다. 그러나 실제 유물은 1919년에 이미 만주 김좌진에게 옮겨져 1930년에 유실된 상태였다. 빈 성소만 두드린 일본군은 곧바로 국민정부 수도 난징으로 진격해 성벽과 유적을 폭파하며 <strong>남경대학살</strong>을 자행했다.</p>
+              </div>
+            </div>
+          </section>
+        `,
+        codex: `일본 제국이 왜 본토의 핵심 전력인 정예 주력부대 관동군을 죄다 만주 벌판에 쏟아붓고 국가 하나를 통째로 찍어내는 무리수를 뒀는지에 대한 진짜 이유는 아카이브에만 적혀 있어. 1930년 산시역에서 유물이 북양군벌 손에 들어갔다는 첩보가 꽂혔거든. 쇳덩어리 세 개 찾겠다고 국가 하나를 세웠다 말아먹은 셈이야. 그러고도 안 나오자 이번엔 상하이 임시정부가 유물을 숨기고 있다고 착각해 1937년 상하이 전투 총력전과 남경대학살을 저질렀지. 정작 임시정부는 1919년에 유물을 만주로 옮겨놨고 1930년 이후엔 빈 금고를 지키며 버티고 있었는데 말이야. 스케일 하나만큼은 역대 템플러 삽질 중 단연 1위지.`
+      },
+
+      svobodny: {
+        code: 'FILE-04B',
+        category: '04. 주요 사건 & 작전',
+        title: '1921년 자유시 참변 (The Svobodny Incident)',
+        subtitle: '지부 간 소통 단절과 착각이 부른 비밀 전쟁 최악의 아군 오사',
+        entries: [5, 15],
+        content: `
+          <section class="space-y-4">
+            <p class="text-slate-300 leading-relaxed">
+              1920년 청산리 대첩과 간도참변 직후, 재정비를 위해 소련 영토인 자유시(스보보드니)로 넘어온 만주 독립군 부대들을 향해, 소련 볼셰비키 정권에 침투해 있던 <strong>러시아 형제단과 고려공산당계 분파</strong>가 치명적인 착각에 빠지면서 벌어진 참극이다.
+            </p>
+            <p class="text-slate-300 leading-relaxed">
+              소련계 형제단은 만주 독립군이 일본 템플러의 추격을 피해 <em>"천부삼인을 러시아 형제단 본부에 바치고 귀순하러 왔다"</em>고 오판하여 무장 해제와 유물 인도를 요구했다. 이수 유물의 존재를 전혀 모르던 순수 항일 독립군이 이를 거부하자, 소련계 형제단은 유물 독점 반란으로 오해해 장갑차와 기관총으로 아군을 학살했다. 정작 유물을 지녔던 <span class="wiki-link" data-link="kim_park">김좌진</span>은 고압적인 분위기에 이상함을 느끼고 자유시 입성 직전에 이미 만주로 회군한 뒤였다.
+            </p>
+          </section>
+        `,
+        codex: `비밀 전쟁 역사상 가장 멍청하고, 그래서 가장 뼈아픈 아군 오사(Friendly Fire) 사건이야. 자유시에 집결한 독립군 지휘부 앞에 소련 한인 형제단 특사들이 나타나 비밀 결사의 암구호를 던지며 "무장을 풀고 유물을 인계하라"고 요구했을 때, 독립군 장병들의 표정이 어땠을지 상상이 가? 그 사람들은 이수 유물이고 형제단이고 아무것도 모르는 순수한 항일 독립군이었다고! 제일 어처구니없는 반전은 정작 유물을 품고 있던 김좌진은 소련 놈들의 고압적인 태도에 쎄한 기운을 느끼고 자유시 입성 직전에 이미 부대를 돌려 만주로 돌아간 뒤였다는 거야. 유물 구경도 못 하고 동지만 학살한 최악의 삽질이었지.`
+      },
+
+      nuke_eagle: {
+        code: 'FILE-04C',
+        category: '04. 주요 사건 & 작전',
+        title: '히로시마·나가사키 원폭 & OSS 독수리 작전',
+        subtitle: '일본 템플러의 허풍이 부른 태양의 불꽃, GCHQ의 결론, 그리고 파기된 기밀 (1945)',
+        entries: [23, 26],
+        content: `
+          <section class="space-y-5">
+            <div class="p-5 rounded-xl bg-animus-card border border-animus-crimson/45">
+              <div class="text-xs font-mono text-animus-crimson font-bold mb-1">AUGUST 1945 // #23</div>
+              <h3 class="text-lg font-bold text-white mb-2">1. 일본 템플러의 허풍과 유물 증발 작전</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                전쟁 끝무렵까지 천부삼인의 부스러기조차 찾지 못했던 일본 템플러는, 추축국 동맹인 나치 독일의 지원을 끌어내기 위해 <strong>"일본은 이미 고대 아티팩트를 확보했다"</strong>는 거짓 허풍을 타전했다. 1945년 5월 베를린 함락 후 나치 아카이브에서 이 전문과 이수 유물의 가공할 위력을 확인한 연합국 수뇌부는 <em>"유물을 가진 이상 일본은 결코 항복하지 않을 것"</em>이라 오판해, 유물이 있다고 분석된 <strong>히로시마(8월 6일)와 나가사키(8월 9일)를 핵무기로 증발</strong>시키는 작전을 감행했다.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-animus-card border border-animus-cyan/40">
+              <div class="text-xs font-mono text-animus-cyan font-bold mb-1">SPRING–SUMMER 1945 // #26</div>
+              <h3 class="text-lg font-bold text-white mb-2">2. OSS-광복군 '독수리 작전'의 극비 이면</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                <span class="wiki-link" data-link="kim_koo">김구('김두성')</span>와 미국 OSS가 합작해 추진한 '독수리 작전'의 이면에는 두 가지 극비 임무가 숨어 있었다. 첫째는 <strong>시안(서안) 일대의 유물 탐색</strong>이었고, 둘째는 원폭 투하가 실패하여 일본 본토 상륙작전(<strong>오퍼레이션 다운폴</strong>)이 불가피해질 경우를 대비해 <strong>특수 감응 능력을 지닌 한국광복군 요원에게 유물을 들려 일본 본토로 침투·암살</strong>시키려던 플랜 B였다.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-animus-card border border-animus-border">
+              <div class="text-xs font-mono text-animus-gold font-bold mb-1">POST-WAR // GCHQ REPORT & CHURCHILL'S SILENCE</div>
+              <h3 class="text-lg font-bold text-white mb-2">3. GCHQ의 "헛소리" 결론, 기밀 파기, 그리고 한국의 승전국 탈락</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                종전 직후 일본을 점령·감청한 영국 정보기관 <strong>GCHQ</strong>는 현장에 유물이 없었음을 확인하고 <strong>"역시 유물은 헛소리였다"</strong>고 결론 내렸다. 이 보고 직후 미국 수뇌부는 시안 탐색 관련 기밀을 전면 파기하여 실제 발견 여부를 영구 미제로 묻어 버렸고, 광복군 요원의 능력마저 김구의 허풍으로 치부했다. 1916년 리디아 프라이 공조로 진실을 알던 <span class="wiki-link" data-link="mao_churchill">윈스턴 처칠</span>마저 대영제국 식민지 유지를 위해 침묵하면서 한국은 승전국 명단에서 탈락하고 말았다.
+              </p>
+            </div>
+          </section>
+        `,
+        codex: `세상에서 제일 비싼 허풍이 뭐냐고 물으면, 난 주저 없이 1945년 일본 템플러가 동맹국 나치 독일에 날린 거짓 전문을 꼽을 거야. 끝내 유물의 부스러기조차 못 찾은 주제에 독일 지원을 끌어내려고 헛소리를 쳤다가, 1945년 5월 베를린 함락과 함께 그 문서가 연합국 손에 들어가 히로시마와 나가사키에 원폭 두 발이 떨어졌거든. 그리고 종전 직후 일본에 진주한 영국 GCHQ 선배들이 내린 결론이 뭔지 알아? "유물 따위는 코빼기도 없었다. 일본 놈들의 헛소리였다." 그 한 줄짜리 보고서 때문에 미국은 OSS-광복군 독수리 작전의 시안 탐색 기밀을 싹 다 파기해 버렸고, 처칠은 식민지 지키겠다고 입을 꾹 다물었지. 허풍 한 번 잘못 쳤다가 핵폭탄 두 방 맞고 유물까지 영구 미제 사건으로 봉인된, 인류사 최악의 비극이자 코미디야.`
+      },
+
+      xian_taipei: {
+        code: 'FILE-04D',
+        category: '04. 주요 사건 & 작전',
+        title: '서안 사건 · 타이베이 대이동 & 미확인 추정 영역',
+        subtitle: 'TSMC라는 가면 너머의 70년 집착(1936–1949) & 증거 없는 현대 미스터리(1958–1989)',
+        entries: [27, 29, 30],
+        content: `
+          <section class="space-y-4">
+            <h2 class="text-xl font-bold text-animus-gold border-b border-animus-border pb-2">1. 서안(시안)의 역전(1936)과 타이베이 고궁박물원 대이동(1949)</h2>
+            <p class="text-slate-300 leading-relaxed">
+              1930년 산시역에서 북양군벌(장쉐량 휘하 동북군)에 압수된 <span class="wiki-link-gold" data-link="regalia">천부삼인</span>은 만주사변 이후 동북군의 창고를 따라 <strong>서안(시안)</strong>으로 흘러 들어갔다. 이곳에서 유물의 영향력이 작용하며 <strong>1936년 서안 사건</strong> 당시 <span class="wiki-link" data-link="mao_churchill">마오쩌둥</span>의 기사회생과 제2차 국공합작, 나아가 1949년 국공내전 역전을 이끌었다.
+            </p>
+            <p class="text-slate-300 leading-relaxed">
+              그러나 1949년 대만으로 패퇴하던 <span class="wiki-link" data-link="sun_chiang">장제스</span>는, 과거 스승 쑨원이 위장막을 씌워두었던 자금성 <strong>고궁박물원 수십만 점 국보 상자 속에 천부삼인 파츠를 위장 은닉해 대만으로 반출</strong>하는 데 성공했다. 오늘날 중국이 <strong>TSMC(반도체)</strong>라는 표면적 지정학 이유 너머 대만을 결코 포기하지 못하는 진짜 심층 원인이 바로 이 타이베이의 상자들에 있다.
+            </p>
+
+            <!-- 미확인 추정 영역 크림슨 레드 경고 배너 -->
+            <div class="mt-6 p-5 rounded-xl bg-animus-crimson/12 border-2 border-animus-crimson shadow-[0_0_24px_rgba(255,59,92,0.18)] clip-corner">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded bg-animus-crimson text-white font-mono text-xs font-bold tracking-wider animate-pulse">
+                  ⚠ UNCONFIRMED HYPOTHESIS // NO RECORD
+                </span>
+                <span class="font-mono text-xs text-animus-crimson font-semibold">ARCHIVE CLEARANCE: RESTRICTED (1958–1989)</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2">1958–1989 영구 미제 추정 영역 (차기 트릴로지 복선)</h3>
+              <p class="text-sm text-rose-100/90 leading-relaxed mb-3">
+                아래 세 사건에 대한 비밀 전쟁 개입 가설은 <strong>공식 아카이브에 어떠한 물리적 증거도, 기록도 남아 있지 않은 완전한 미확인 추정 영역</strong>으로 분류된다.
+              </p>
+              <ul class="space-y-2 text-sm text-rose-100 list-disc pl-5">
+                <li><strong>대약진운동 유물 재유실 가설 (1958–1962):</strong> 대륙에 잔류했던 유물 파츠가 대약진운동의 혼란 속에서 다시 행방불명되었다는 설.</li>
+                <li><strong>문화대혁명 저인망 수색 가설 (1966–1976):</strong> 파사구(破四舊) 운동과 전국적 유적·가옥 파괴의 이면에 사라진 유물을 색출하려는 비밀 수색이 있었다는 설.</li>
+                <li><strong>1989년 천안문 사태 양동작전 추정설:</strong> 1909년 호남 의병 및 1919년 3·1 운동과 마찬가지로, 천안문 광장의 거대한 시위 국면이 유물 반출 혹은 은닉을 위한 양동작전과 맞물려 있었다는 미확인 가설.</li>
+              </ul>
+            </div>
+          </section>
+        `,
+        codex: `뉴스 틀면 매일 나오는 대만 해협 위기설 말인데, 경제학자랑 군사 전문가들은 다들 TSMC 때문이라고 입을 모으지. 물론 겉으로 드러난 지정학만 따지면 백번 맞는 말이야. 하지만 이 아카이브를 1851년부터 끝까지 읽은 너라면, 베이징 수뇌부가 70년 넘게 대만 섬에 그토록 집착하는 진짜 이유가 TSMC 하나 때문이 아니란 걸 단번에 눈치챘을걸? 바로 1949년 장제스가 패퇴하면서 자금성 고궁박물원 국보 수십만 점 속에 섞어 타이베이로 싣고 간 그 '천부삼인' 때문이지. 가장 소름 돋는 대목은, 이후 대륙에서 벌어진 대약진운동의 유물 재유실(1958–1962), 문화대혁명의 저인망 수색(1966–1976), 그리고 1989년 천안문 사태 양동작전 가설이 전부 증거도 기록도 없는 영구 미제 추정 영역으로 남아 있다는 거야. 유물이 아직도 타이베이 지하 수장고에 잠들어 있는지, 아니면 이미 제3의 장소로 빠져나갔는지는 아무도 몰라.`
+      }
+    };
+
+    /* =========================================================================
+       5. 상태 관리 (히스토리, 현재 문서, 필터, 오디오 로그 시뮬레이션)
+       ========================================================================= */
+    let currentDocId = 'overview';
+    let navHistory = ['overview'];
+    let historyIndex = 0;
+    let currentTimelineFilter = 'ALL';
+    let currentIndexQuery = '';
+    let audioTimer = null;
+    let audioProgress = 0;
+    let isAudioPlaying = false;
+
+    /* =========================================================================
+       6. 사이드바 렌더링 및 모바일 토글
+       ========================================================================= */
+    function renderSidebar() {
+      const navEl = document.getElementById('sidebarNav');
+      navEl.innerHTML = NAV_GROUPS.map(group => `
+        <div>
+          <div class="px-2 mb-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-animus-muted/90 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-xs bg-animus-cyan/60"></span>
+            ${group.title}
+          </div>
+          <ul class="space-y-1">
+            ${group.items.map(item => {
+              const active = item.id === currentDocId;
+              const accentClass = item.accent === 'gold'
+                ? 'text-animus-gold'
+                : item.accent === 'crimson'
+                  ? 'text-animus-crimson'
+                  : 'text-animus-cyan';
+              return `
+                <li>
+                  <button onclick="navigateTo('${item.id}')"
+                    class="w-full text-left px-3 py-2 rounded-lg text-xs sm:text-[13px] flex items-center gap-2.5 transition ${
+                      active
+                        ? 'bg-animus-cyan/15 text-white border border-animus-cyan/45 font-semibold shadow-[0_0_12px_rgba(0,229,255,0.12)]'
+                        : 'text-slate-300 hover:bg-animus-card hover:text-white border border-transparent'
+                    }">
+                    <span class="font-mono text-[10px] ${active ? accentClass : 'text-animus-muted'} shrink-0">${item.code}</span>
+                    <span class="truncate">${item.label}</span>
+                  </button>
+                </li>
+              `;
+            }).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function toggleMobileSidebar(forceClose = false) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const isOpen = !sidebar.classList.contains('-translate-x-full');
+      if (forceClose || isOpen) {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      } else {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => toggleMobileSidebar(false));
+    document.getElementById('sidebarBackdrop').addEventListener('click', () => toggleMobileSidebar(true));
+
+    /* =========================================================================
+       7. 문서 네비게이션 및 렌더링
+       ========================================================================= */
+    function navigateTo(docId, fromHistory = false) {
+      if (!DOCS[docId]) return;
+      stopAudioSimulation();
+
+      currentDocId = docId;
+      if (!fromHistory) {
+        navHistory = navHistory.slice(0, historyIndex + 1);
+        if (navHistory[navHistory.length - 1] !== docId) {
+          navHistory.push(docId);
+          historyIndex = navHistory.length - 1;
+        }
+      }
+
+      renderSidebar();
+      renderDoc(docId);
+      updateHistoryControls();
+      toggleMobileSidebar(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHistory(delta) {
+      const nextIdx = historyIndex + delta;
+      if (nextIdx >= 0 && nextIdx < navHistory.length) {
+        historyIndex = nextIdx;
+        navigateTo(navHistory[historyIndex], true);
+      }
+    }
+
+    function updateHistoryControls() {
+      document.getElementById('btnBack').disabled = historyIndex <= 0;
+      document.getElementById('btnForward').disabled = historyIndex >= navHistory.length - 1;
+    }
+
+    function renderDoc(docId) {
+      const doc = DOCS[docId];
+      const container = document.getElementById('docContainer');
+
+      // 브레드크럼 업데이트
+      document.getElementById('breadcrumb').innerHTML = `
+        <span class="cursor-pointer hover:text-animus-cyan" onclick="navigateTo('overview')">ARCHIVE</span>
+        <span>/</span>
+        <span>${doc.category}</span>
+        <span>/</span>
+        <span class="text-animus-cyan font-semibold">${doc.code}</span>
+      `;
+
+      // 관련 설정 배지 HTML
+      const entryBadgesHtml = (doc.entries || []).slice(0, 14).map(num => {
+        const tag = '#' + String(num).padStart(2, '0');
+        return `<button onclick="openEntryModal(${num})"
+          class="px-2 py-0.5 rounded bg-animus-panel border border-animus-border hover:border-animus-cyan text-animus-cyan/90 hover:text-animus-cyan font-mono text-[11px] transition cursor-pointer">
+          ${tag}
+        </button>`;
+      }).join('') + ((doc.entries && doc.entries.length > 14) ? `<span class="text-[11px] font-mono text-animus-muted self-center ml-1">+${doc.entries.length - 14} MORE</span>` : '');
+
+      // 본문 생성 (특수 뷰: 연대기 / 인덱스)
+      let bodyHtml = doc.content;
+      if (doc.isTimeline) {
+        bodyHtml = buildTimelineView();
+      } else if (doc.isIndex) {
+        bodyHtml = buildEntriesIndexView();
+      }
+
+      // 숀 헤이스팅스 오디오 로그 코덱스 카드
+      const codexHtml = doc.codex ? `
+        <section class="mt-10 rounded-xl bg-animus-panel border border-animus-cyan/40 overflow-hidden shadow-xl shadow-black/40 clip-corner">
+          <div class="px-5 py-3.5 bg-animus-bg/95 border-b border-animus-border flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button id="audioPlayBtn" onclick="toggleAudioSimulation()"
+                class="w-9 h-9 rounded-full bg-animus-cyan/15 border border-animus-cyan text-animus-cyan hover:bg-animus-cyan hover:text-animus-bg flex items-center justify-center transition shrink-0"
+                aria-label="코덱스 오디오 로그 재생">
+                <span id="audioBtnIcon" class="text-xs font-bold ml-0.5">▶</span>
+              </button>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-bold text-animus-cyan tracking-wider">AUDIO LOG // SHAUN HASTINGS</span>
+                  <span class="px-1.5 py-0.5 rounded bg-animus-card text-[10px] font-mono text-animus-muted">CODEX NOTE</span>
+                </div>
+                <div class="text-[11px] font-mono text-animus-muted mt-0.5">HISTORIAN COMMENTARY // DECRYPTED</div>
+              </div>
+            </div>
+            <!-- 오디오 파형 애니메이션 -->
+            <div id="audioWave" class="flex items-center gap-1 px-2">
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            </div>
+          </div>
+          <!-- 프로그레스 바 -->
+          <div class="h-1 w-full bg-animus-bg">
+            <div id="audioProgressBar" class="h-full bg-animus-cyan transition-all duration-150" style="width: 0%"></div>
+          </div>
+          <div class="p-5 sm:p-6 text-sm sm:text-[15px] text-slate-200 leading-relaxed font-normal bg-gradient-to-b from-animus-panel to-animus-bg/60">
+            <p class="italic">"${doc.codex}"</p>
+          </div>
+        </section>
+      ` : '';
+
+      // 애니메이션 재트리거
+      container.classList.remove('doc-enter');
+      void container.offsetWidth;
+      container.classList.add('doc-enter');
+
+      container.innerHTML = `
+        <!-- 문서 헤더 -->
+        <header class="mb-7 pb-5 border-b border-animus-border">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded bg-animus-cyan/15 border border-animus-cyan/40 text-animus-cyan font-mono text-xs font-bold">${doc.code}</span>
+            <span class="px-2.5 py-0.5 rounded bg-animus-card border border-animus-border text-animus-muted font-mono text-xs">${doc.category}</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">${doc.title}</h1>
+          <p class="mt-1.5 text-sm text-animus-muted">${doc.subtitle}</p>
+          <div class="mt-4 flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-mono text-animus-muted mr-1">LINKED ENTRIES:</span>
+            ${entryBadgesHtml}
+          </div>
+        </header>
+
+        <!-- 문서 본문 -->
+        <div id="docBody" class="space-y-6">
+          ${bodyHtml}
+        </div>
+
+        <!-- 숀 헤이스팅스 코덱스 -->
+        ${codexHtml}
+      `;
+
+      // 본문 내 인터랙티브 위키 링크 바인딩
+      container.querySelectorAll('[data-link]').forEach(el => {
+        el.addEventListener('click', () => navigateTo(el.getAttribute('data-link')));
+      });
+    }
+
+    /* =========================================================================
+       8. 특수 뷰 빌더: 통합 비밀 연대기 & 1~30번 마스터 인덱스
+       ========================================================================= */
+    function buildTimelineView() {
+      const periods = ['ALL', '1851–1911', '1919–1932', '1936–1945', '1949–현대'];
+      const filtered = currentTimelineFilter === 'ALL'
+        ? TIMELINE_DATA
+        : TIMELINE_DATA.filter(r => r.period === currentTimelineFilter);
+
+      return `
+        <div class="flex flex-wrap gap-2 mb-4">
+          ${periods.map(p => `
+            <button onclick="setTimelineFilter('${p}')"
+              class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-semibold border transition ${
+                currentTimelineFilter === p
+                  ? 'bg-animus-cyan text-animus-bg border-animus-cyan'
+                  : 'bg-animus-card text-slate-300 border-animus-border hover:border-animus-cyan/50'
+              }">
+              ${p === 'ALL' ? '전체 시대 (1851–현대)' : p}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-animus-border bg-animus-card shadow-lg">
+          <table class="w-full text-left text-sm min-w-[680px]">
+            <thead class="bg-animus-bg text-animus-cyan font-mono text-xs uppercase border-b border-animus-border">
+              <tr>
+                <th class="px-4 py-3.5 w-28">시기</th>
+                <th class="px-4 py-3.5 w-56">표면의 역사 (Official)</th>
+                <th class="px-4 py-3.5">비밀 전쟁의 진실 (Secret History)</th>
+                <th class="px-4 py-3.5 w-32">설정 번호</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-animus-border/60">
+              ${filtered.map(row => `
+                <tr class="${row.warning ? 'bg-animus-crimson/8' : 'hover:bg-animus-panel/60'} transition">
+                  <td class="px-4 py-4 font-mono text-xs font-bold ${row.warning ? 'text-animus-crimson' : 'text-animus-gold'} align-top">${row.year}</td>
+                  <td class="px-4 py-4 text-slate-200 font-medium align-top leading-relaxed">${row.official}</td>
+                  <td class="px-4 py-4 text-slate-300 align-top leading-relaxed">
+                    ${row.secret}
+                    ${row.warning ? `<div class="mt-2 inline-block px-2 py-0.5 rounded bg-animus-crimson/20 border border-animus-crimson text-animus-crimson font-mono text-[11px] font-bold">⚠ UNCONFIRMED HYPOTHESIS (1958–1989)</div>` : ''}
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex flex-wrap gap-1">
+                      ${row.tags.map(t => `
+                        <button onclick="openEntryModal(${t})"
+                          class="px-1.5 py-0.5 rounded bg-animus-bg border border-animus-border hover:border-animus-cyan text-animus-cyan font-mono text-[10px] transition">
+                          #${String(t).padStart(2, '0')}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function setTimelineFilter(period) {
+      currentTimelineFilter = period;
+      renderDoc('timeline');
+    }
+
+    function buildEntriesIndexView() {
+      const q = currentIndexQuery.trim().toLowerCase();
+      const list = LORE_ENTRIES.filter(e =>
+        !q ||
+        e.tag.toLowerCase().includes(q) ||
+        String(e.id) === q ||
+        e.title.toLowerCase().includes(q) ||
+        e.summary.toLowerCase().includes(q) ||
+        e.era.toLowerCase().includes(q)
+      );
+
+      return `
+        <div class="mb-5 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <input type="text" value="${currentIndexQuery}" oninput="updateIndexFilter(this.value)"
+            placeholder="설정 번호(#27), 인물(처칠, 마오), 키워드(원폭, 살부계) 필터..."
+            class="flex-1 px-4 py-2.5 rounded-lg bg-animus-card border border-animus-border text-sm text-white placeholder-animus-muted focus:outline-none focus:border-animus-cyan transition" />
+          <span class="text-xs font-mono text-animus-muted shrink-0">SHOWING ${list.length} / 30 ENTRIES</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${list.map(e => `
+            <div class="p-4 rounded-xl bg-animus-card border ${e.id === 27 ? 'border-animus-crimson/50' : 'border-animus-border hover:border-animus-cyan/50'} transition flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded ${e.id === 27 ? 'bg-animus-crimson/15 text-animus-crimson border-animus-crimson/40' : 'bg-animus-cyan/15 text-animus-cyan border-animus-cyan/30'} border font-mono text-xs font-bold">${e.tag}</span>
+                  <span class="font-mono text-[11px] text-animus-gold">${e.era}</span>
+                </div>
+                <h3 class="font-bold text-white text-sm sm:text-base mb-1.5">${e.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${e.summary}</p>
+              </div>
+              <div class="pt-2.5 border-t border-animus-border/60 flex justify-end">
+                <button onclick="navigateTo('${e.doc}')"
+                  class="text-xs font-mono text-animus-cyan hover:underline flex items-center gap-1">
+                  관련 문서 열기 (${DOCS[e.doc].code}) →
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function updateIndexFilter(val) {
+      currentIndexQuery = val;
+      const bodyEl = document.getElementById('docBody');
+      if (bodyEl && currentDocId === 'entries_index') {
+        // 입력 포커스 유지를 위해 리스트 부분만 다시 렌더링하거나 재포커스
+        const pos = document.activeElement ? document.activeElement.selectionStart : val.length;
+        bodyEl.innerHTML = buildEntriesIndexView();
+        const input = bodyEl.querySelector('input');
+        if (input) {
+          input.focus();
+          input.setSelectionRange(pos, pos);
+        }
+      }
+    }
+
+    /* =========================================================================
+       9. 설정 번호 요약 모달 팝업
+       ========================================================================= */
+    function openEntryModal(num) {
+      const entry = LORE_ENTRIES.find(e => e.id === num);
+      if (!entry) return;
+      document.getElementById('modalEntryBadge').textContent = `${entry.tag} // ${entry.era}`;
+      document.getElementById('modalEntryTitle').textContent = entry.title;
+      document.getElementById('modalEntryDesc').textContent = entry.summary;
+      const jumpBtn = document.getElementById('modalJumpDocBtn');
+      jumpBtn.onclick = () => {
+        closeEntryModal();
+        navigateTo(entry.doc);
+      };
+      document.getElementById('entryModal').classList.remove('hidden');
+    }
+
+    function closeEntryModal() {
+      document.getElementById('entryModal').classList.add('hidden');
+    }
+
+    document.getElementById('entryModal').addEventListener('click', (e) => {
+      if (e.target.id === 'entryModal') closeEntryModal();
+    });
+
+    /* =========================================================================
+       10. 숀 헤이스팅스 오디오 로그 시뮬레이션
+       ========================================================================= */
+    function toggleAudioSimulation() {
+      if (isAudioPlaying) {
+        pauseAudioSimulation();
+      } else {
+        startAudioSimulation();
+      }
+    }
+
+    function startAudioSimulation() {
+      const wave = document.getElementById('audioWave');
+      const icon = document.getElementById('audioBtnIcon');
+      const bar = document.getElementById('audioProgressBar');
+      if (!wave || !icon || !bar) return;
+
+      if (audioProgress >= 100) audioProgress = 0;
+      isAudioPlaying = true;
+      wave.classList.add('wave-playing');
+      icon.textContent = '❚❚';
+      icon.classList.remove('ml-0.5');
+
+      audioTimer = setInterval(() => {
+        audioProgress += 1.2;
+        if (audioProgress >= 100) {
+          audioProgress = 100;
+          bar.style.width = '100%';
+          pauseAudioSimulation();
+        } else {
+          bar.style.width = audioProgress + '%';
+        }
+      }, 150);
+    }
+
+    function pauseAudioSimulation() {
+      clearInterval(audioTimer);
+      isAudioPlaying = false;
+      const wave = document.getElementById('audioWave');
+      const icon = document.getElementById('audioBtnIcon');
+      if (wave) wave.classList.remove('wave-playing');
+      if (icon) {
+        icon.textContent = '▶';
+        icon.classList.add('ml-0.5');
+      }
+    }
+
+    function stopAudioSimulation() {
+      pauseAudioSimulation();
+      audioProgress = 0;
+    }
+
+    /* =========================================================================
+       11. 상단 글로벌 통합 검색
+       ========================================================================= */
+    const searchInput = document.getElementById('globalSearchInput');
+    const searchBox = document.getElementById('searchResultsBox');
+    const clearBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      clearBtn.classList.toggle('hidden', !q);
+      if (!q) {
+        searchBox.classList.add('hidden');
+        return;
+      }
+
+      const docMatches = Object.entries(DOCS).filter(([id, d]) =>
+        d.title.toLowerCase().includes(q) ||
+        d.subtitle.toLowerCase().includes(q) ||
+        d.content.toLowerCase().includes(q) ||
+        (d.codex && d.codex.toLowerCase().includes(q))
+      ).slice(0, 6);
+
+      const entryMatches = LORE_ENTRIES.filter(ent =>
+        ent.tag.toLowerCase().includes(q) ||
+        String(ent.id) === q ||
+        ent.title.toLowerCase().includes(q) ||
+        ent.summary.toLowerCase().includes(q)
+      ).slice(0, 5);
+
+      if (docMatches.length === 0 && entryMatches.length === 0) {
+        searchBox.innerHTML = `<div class="p-4 text-xs font-mono text-animus-muted text-center">검색 결과가 없습니다: "${e.target.value}"</div>`;
+      } else {
+        let html = '';
+        if (docMatches.length > 0) {
+          html += `<div class="px-3 py-1.5 bg-animus-bg text-[10px] font-mono text-animus-cyan font-bold">ARCHIVE DOCUMENTS</div>`;
+          html += docMatches.map(([id, d]) => `
+            <button onclick="selectSearchDoc('${id}')" class="w-full text-left px-3.5 py-2.5 hover:bg-animus-card transition block">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[10px] text-animus-cyan">${d.code}</span>
+                <span class="text-xs sm:text-sm font-semibold text-white truncate">${d.title}</span>
+              </div>
+              <div class="text-[11px] text-animus-muted truncate mt-0.5">${d.subtitle}</div>
+            </button>
+          `).join('');
+        }
+        if (entryMatches.length > 0) {
+          html += `<div class="px-3 py-1.5 bg-animus-bg text-[10px] font-mono text-animus-gold font-bold">LORE ENTRIES (#01–#30)</div>`;
+          html += entryMatches.map(ent => `
+            <button onclick="selectSearchEntry(${ent.id})" class="w-full text-left px-3.5 py-2.5 hover:bg-animus-card transition block">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[10px] text-animus-gold font-bold">${ent.tag}</span>
+                <span class="text-xs sm:text-sm font-semibold text-white truncate">${ent.title}</span>
+              </div>
+              <div class="text-[11px] text-slate-400 truncate mt-0.5">${ent.summary}</div>
+            </button>
+          `).join('');
+        }
+        searchBox.innerHTML = html;
+      }
+      searchBox.classList.remove('hidden');
+    });
+
+    function selectSearchDoc(id) {
+      searchBox.classList.add('hidden');
+      searchInput.value = '';
+      clearBtn.classList.add('hidden');
+      navigateTo(id);
+    }
+
+    function selectSearchEntry(num) {
+      searchBox.classList.add('hidden');
+      searchInput.value = '';
+      clearBtn.classList.add('hidden');
+      openEntryModal(num);
+    }
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearBtn.classList.add('hidden');
+      searchBox.classList.add('hidden');
+      searchInput.focus();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchBox.contains(e.target)) {
+        searchBox.classList.add('hidden');
+      }
+    });
+
+    /* =========================================================================
+       12. 초기 구동
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSidebar();
+      renderDoc(currentDocId);
+      updateHistoryControls();
+    });
+  </script>
+</body>
+</html>
